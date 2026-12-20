@@ -1,260 +1,403 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mudathir Salahudeen | Data Engineer</title>
+  <meta name="description" content="Mudathir Salahudeen is a data engineer in Nigeria who builds reliable, tested data pipelines with Python, SQL, PostgreSQL, dbt, Airflow and Azure.">
+  <meta property="og:title" content="Mudathir Salahudeen | Data Engineer">
+  <meta property="og:description" content="I build the pipelines that turn raw data into decisions people can trust.">
+  <meta property="og:image" content="https://mudathir-salahudeen.github.io/mudathirsalahudeen.github.io/assets/img/headshot.jpg">
+  <meta name="theme-color" content="#0a0f1c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0f1c'/%3E%3Cpath d='M12 44V20l10 14 10-14v24' fill='none' stroke='%232dd4bf' stroke-width='5' stroke-linejoin='round'/%3E%3Ccircle cx='46' cy='32' r='6' fill='%23f5b14c'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
 
-        <link rel="stylesheet" href="assets/css/styles.css">
+<a class="skip" href="#main">Skip to content</a>
 
-        <!-- =====BOX ICONS===== -->
-        <link href='https://cdn.jsdelivr.net/npm/boxicons@2.0.5/css/boxicons.min.css' rel='stylesheet'>
+<header class="nav" id="top">
+  <div class="wrap nav__inner">
+    <a class="logo" href="#top" aria-label="Mudathir Salahudeen, home">MS<span>.</span></a>
+    <nav aria-label="Main">
+      <button class="nav__toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <ul id="nav-links" class="nav__links">
+        <li><a href="#pipeline">How I work</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a class="btn btn--small" href="assets/cv/Mudathir_Salahudeen_Data_Engineer_CV.pdf" download>Download CV</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
 
-        <title>Mudathir Salahudeen Portfolio Website</title>
-    </head>
-    <body>
-        <!--===== HEADER =====-->
-        <header class="l-header">
-            <nav class="nav bd-grid">
-                <div>
-                    <a href="#" class="nav__logo">Mudathir's Portfolio</a>
-                </div>
+<main id="main">
 
-                <div class="nav__menu" id="nav-menu">
-                    <ul class="nav__list">
-                        <li class="nav__item"><a href="#home" class="nav__link active">Home</a></li>
-                        <li class="nav__item"><a href="#about" class="nav__link">About</a></li>
-                        <li class="nav__item"><a href="#skills" class="nav__link">Skills</a></li>
-                        <li class="nav__item"><a href="#work" class="nav__link">Projects</a></li>
-                        <li class="nav__item"><a href="#publications" class="nav__link">Pubications</a></li>
-                        <!-- <li class="nav__item"><a href="#contact" class="nav__link">Contact</a></li> -->
-                    </ul>
-                </div>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__text">
+        <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> Data Engineer · Nigeria · Open to remote roles</p>
+        <h1>I build the pipelines that turn raw data into <em>decisions people can trust.</em></h1>
+        <p class="lead">I'm Mudathir Salahudeen. For almost four years I've designed, built and run production data systems: pulling field, survey and app data from many sources into tested, reliable warehouses and the dashboards teams use every day.</p>
+        <div class="hero__cta">
+          <a class="btn" href="#projects">See my pipelines</a>
+          <a class="btn btn--ghost" href="assets/cv/Mudathir_Salahudeen_Data_Engineer_CV.pdf" download>Download CV</a>
+        </div>
+        <ul class="stats" aria-label="Highlights">
+          <li><strong>~4 yrs</strong><span>building data systems</span></li>
+          <li><strong>130</strong><span>facilities feeding a pipeline I run</span></li>
+          <li><strong>100+</strong><span>stakeholders using my dashboards</span></li>
+          <li><strong>60%</strong><span>manual work cut by automation</span></li>
+        </ul>
+      </div>
+      <div class="hero__photo">
+        <div class="photo-frame">
+          <picture>
+            <source srcset="assets/img/headshot.webp" type="image/webp">
+            <img src="assets/img/headshot.jpg" alt="Mudathir Salahudeen" width="589" height="687">
+          </picture>
+        </div>
+        <span class="chip chip--1">Python</span>
+        <span class="chip chip--2">SQL</span>
+        <span class="chip chip--3">dbt</span>
+        <span class="chip chip--4">Airflow</span>
+        <span class="chip chip--5">PostgreSQL</span>
+      </div>
+    </div>
+  </section>
 
-                <div class="nav__toggle" id="nav-toggle">
-                    <i class='bx bx-menu'></i>
-                </div>
-            </nav>
-        </header>
+  <!-- ANIMATED PIPELINE -->
+  <section class="pipeline" id="pipeline" aria-labelledby="pipeline-title">
+    <div class="wrap">
+      <p class="eyebrow">How I work</p>
+      <h2 id="pipeline-title">From messy sources to trusted dashboards</h2>
+      <p class="section-lead">This is the shape of most pipelines I build. Data lands from apps, surveys and exports, is loaded safely, modelled and tested in the warehouse, and served to the people who make decisions, all on a schedule.</p>
 
-        <main class="l-main">
-            <!--===== HOME =====-->
-            <section class="home bd-grid" id="home">
-                <div class="home__data">
-                    <h1 class="home__title">Hi,<br>I am <span class="home__title-color">Mudathir</span><br>I'm a Data Scientist</h1>
-                                        
-                    <a href="assets\cv\Mudathir_Salahudeen - Resume.pdf" class="button" download= "Mudathir_Salahudeen - Resume.pdf">Download CV</a>
+      <p class="flow-hint" aria-hidden="true">Swipe to follow the data →</p>
+      <div class="flow-scroll">
+        <svg class="flow" viewBox="0 0 1200 430" role="img" aria-labelledby="flow-title flow-desc">
+          <title id="flow-title">Animated data pipeline diagram</title>
+          <desc id="flow-desc">Data packets flow from sources (mobile surveys, APIs, CSV exports, DHIS2) into an idempotent Python ingestion step, into a PostgreSQL warehouse, through dbt models and tests, and out to Power BI, Metabase and web apps. Airflow orchestrates the ingestion and transformation steps.</desc>
+          <defs>
+            <linearGradient id="g-pipe" x1="0" x2="1">
+              <stop offset="0" stop-color="#2dd4bf" stop-opacity=".25"/>
+              <stop offset="1" stop-color="#8b9cff" stop-opacity=".25"/>
+            </linearGradient>
+            <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="3" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
 
-                    <a href="mailto:mudasalahu01@gmail.com" class="button">Contact</a>
-                    
+          <!-- Orchestrator -->
+          <g class="node node--orch">
+            <rect x="440" y="14" width="320" height="56" rx="12"/>
+            <text x="600" y="40" class="node__title">Apache Airflow</text>
+            <text x="600" y="58" class="node__sub">daily schedule · retries · freshness</text>
+          </g>
+          <path class="orch-line" d="M520 70 C520 110 400 120 400 170"/>
+          <path class="orch-line" d="M680 70 C680 110 800 120 800 170"/>
 
-                </div>
+          <!-- Pipes -->
+          <g class="pipes">
+            <path id="p-s1" d="M196 95  C250 95  250 215 300 215"/>
+            <path id="p-s2" d="M196 175 C250 175 250 215 300 215"/>
+            <path id="p-s3" d="M196 255 C250 255 250 215 300 215"/>
+            <path id="p-s4" d="M196 335 C250 335 250 215 300 215"/>
+            <path id="p-ing" d="M500 215 L550 215"/>
+            <path id="p-wh"  d="M650 215 L700 215"/>
+            <path id="p-o1" d="M900 215 C950 215 950 115 1004 115"/>
+            <path id="p-o2" d="M900 215 L1004 215"/>
+            <path id="p-o3" d="M900 215 C950 215 950 315 1004 315"/>
+          </g>
 
-                <div class="home__social">
-                    <a href="https://www.linkedin.com/in/mudathir-salahudeen-49499a1a1/" class="home__social-icon"><i class='bx bxl-linkedin'></i></a>
-                    <a href="https://twitter.com/official_albany?lang=en" class="home__social-icon"><i class="bx bxl-twitter"></i></a>
-                    <a href="https://github.com/Mudathir-Salahudeen" class="home__social-icon"><i class='bx bxl-github' ></i></a>
-                </div>
+          <!-- Sources -->
+          <g class="node node--src"><rect x="24" y="70"  width="172" height="50" rx="10"/><text x="110" y="100">ODK · SurveyCTO</text></g>
+          <g class="node node--src"><rect x="24" y="150" width="172" height="50" rx="10"/><text x="110" y="180">App events &amp; APIs</text></g>
+          <g class="node node--src"><rect x="24" y="230" width="172" height="50" rx="10"/><text x="110" y="260">CSV &amp; Excel exports</text></g>
+          <g class="node node--src"><rect x="24" y="310" width="172" height="50" rx="10"/><text x="110" y="340">DHIS2 · operational DBs</text></g>
+          <text x="110" y="395" class="stage-label">SOURCES</text>
 
-                <div class="home__img">
-                    <svg class="home__blob" viewBox="0 0 479 467" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-                        <mask id="mask0" mask-type="alpha">
-                            <path d="M9.19024 145.964C34.0253 76.5814 114.865 54.7299 184.111 29.4823C245.804 6.98884 311.86 -14.9503 370.735 14.143C431.207 44.026 467.948 107.508 477.191 174.311C485.897 237.229 454.931 294.377 416.506 344.954C373.74 401.245 326.068 462.801 255.442 466.189C179.416 469.835 111.552 422.137 65.1576 361.805C17.4835 299.81 -17.1617 219.583 9.19024 145.964Z"/>
-                        </mask>
-                        <g mask="url(#mask0)">
-                            <path d="M9.19024 145.964C34.0253 76.5814 114.865 54.7299 184.111 29.4823C245.804 6.98884 311.86 -14.9503 370.735 14.143C431.207 44.026 467.948 107.508 477.191 174.311C485.897 237.229 454.931 294.377 416.506 344.954C373.74 401.245 326.068 462.801 255.442 466.189C179.416 469.835 111.552 422.137 65.1576 361.805C17.4835 299.81 -17.1617 219.583 9.19024 145.964Z"/>
-                            <image class="home__blob-img" x="50" y="60" href="assets/img/Mudathir_Headshot_.png"/>
-                        </g>
-                    </svg>
-                </div>
-            </section>
+          <!-- Ingest -->
+          <g class="node node--step">
+            <rect x="300" y="170" width="200" height="90" rx="14"/>
+            <text x="400" y="205" class="node__title">Ingest</text>
+            <text x="400" y="226" class="node__sub">Python · idempotent</text>
+            <text x="400" y="243" class="node__sub">dedupe · audit log</text>
+          </g>
+          <text x="400" y="395" class="stage-label">EXTRACT &amp; LOAD</text>
 
-            <!--===== ABOUT =====-->
-            <section class="about section " id="about">
-                <h2 class="section-title">About</h2>
+          <!-- Warehouse cylinder -->
+          <g class="node node--db">
+            <path d="M550 180 a50 14 0 0 1 100 0 v70 a50 14 0 0 1 -100 0 z"/>
+            <ellipse cx="600" cy="180" rx="50" ry="14"/>
+            <text x="600" y="212" class="node__title small">Warehouse</text>
+            <text x="600" y="232" class="node__sub">PostgreSQL</text>
+            <text x="600" y="247" class="node__sub">Azure SQL</text>
+          </g>
+          <text x="600" y="395" class="stage-label">STORE</text>
 
-                <div class="about__container bd-grid">
-                    <div class="about__img">
-                        <img src="assets/img/Mudathir_Headshot_Blue.png" alt="">
-                    </div>
-                    
-                    <div style="text-align: justify;">
-                        <!-- <h2 class="about__subtitle">I am Mudathir Muhammad Salahudeen</h2> -->
-                        <p class="about__text">I am a highly motivated and detail-oriented data scientist with over five years of experience in Data Analysis, Machine Learning, Data Engineering and Project Management. <br><br>
+          <!-- Transform -->
+          <g class="node node--step">
+            <rect x="700" y="170" width="200" height="90" rx="14"/>
+            <text x="800" y="205" class="node__title">Transform &amp; test</text>
+            <text x="800" y="226" class="node__sub">dbt staging → marts</text>
+            <text x="800" y="243" class="node__sub">SCD2 · tests · CI</text>
+          </g>
+          <text x="800" y="395" class="stage-label">MODEL</text>
 
-                            Holding a first-class honors degree in Computer Science, I have a robust foundation in various data-centric disciplines, particularly on the Azure platform. My expertise spans building scalable end-to-end ETL pipelines, developing machine learning models, and deploying them to solve real-world problems.<br><br>
-                        
-                            I am proficient in designing and managing infrastructure, deploying, and monitoring production models using Azure (Azure Data Factory, Azure API Management, Azure Synapse Analytics, Azure Storage), along with strong skills in SQL, Python/PySpark, and Git.</p>           
-                    </div>                                   
-                </div>
-            </section>
+          <!-- Outputs -->
+          <g class="node node--out"><rect x="1004" y="90"  width="172" height="50" rx="10"/><text x="1090" y="120">Power BI dashboards</text></g>
+          <g class="node node--out"><rect x="1004" y="190" width="172" height="50" rx="10"/><text x="1090" y="220">Metabase · scorecards</text></g>
+          <g class="node node--out"><rect x="1004" y="290" width="172" height="50" rx="10"/><text x="1090" y="320">Web apps · APIs</text></g>
+          <text x="1090" y="395" class="stage-label">SERVE</text>
 
-            <!--===== SKILLS =====-->
-            <section class="skills section" id="skills">
-                <h2 class="section-title">Skills</h2>
+          <!-- Moving packets are added by assets/js/main.js -->
+          <g id="packets"></g>
+        </svg>
+      </div>
 
-                <div class="skills__container bd-grid">          
-                    <div>
-                        <h2 class="skills__subtitle" style="center">Profesional Skills</h2>
-                        <!-- <p class="skills__text">I have Expertise in:</p> -->
-                                              
-                        <ul class="skills__list">
-                            <li class="skills__item">Excel</li>
-                            <li class="skills__item">Python</li>
-                            <li class="skills__item">Scikit-Learn</li>
-                            <li class="skills__item">SQL</li>
-                            <li class="skills__item">ODK Scripting</li>
-                            <li class="skills__item">Azure Data Pipelining</li>
-                            <li class="skills__item">API Integration</li>
-                            <li class="skills__item">ML Model Deployment</li>
-                            <li class="skills__item">Power BI</li>
-                            <li class="skills__item">Flutter App Development</li>
-                            <li class="skills__item">PySpark</li>
-                            <li class="skills__item">Azure Data Factory</li>
-                            <li class="skills__item">Azure API Management</li>
-                            <li class="skills__item">Azure Synapse Analytics</li>
-                            <li class="skills__item">Azure Storage</li>
-                            </ul>
-            
-                        <h2 class="skills__subtitle" style="text-align:">Awards</h2>
-                        <ul class="skills__list">
-                            <li class="skills__item">Merit Award, Click-On Kaduna DSFP, 2023</li>
-                            <li class="skills__item">Best Gradating Student, Computer Science Dept, Usmanu Danfodiyo University 2023</li>
-                            <li class="skills__item">First Place, Microsoft National Software Hackathon, 2022</li>
-                            <li class="skills__item">First Runner-up, UDUS Web/Mobile App Competition, 2022</li>
-                            <li class="skills__item">Pro Chancellor's Letter of Commendation, Usmanu Danfodiyo University 2022</li>
-                            
-                            
-                        </ul>
-                    </div>
-                                       
-                    <div>              
-                        <img src="assets/img/work3.jpg" alt="" class="skills__img">
-                    </div>
-                </div>
-            </section>
+      <div class="ticker" aria-live="off">
+        <span class="ticker__dot" aria-hidden="true"></span>
+        <span class="ticker__text" id="ticker">dbt build: 61 of 61 checks passed</span>
+      </div>
+    </div>
+  </section>
 
-            <!--===== WORK =====-->
-            <section class="work section" id="work">
-                <h2 class="section-title">Projects</h2>
+  <!-- ABOUT -->
+  <section class="about" id="about" aria-labelledby="about-title">
+    <div class="wrap about__grid">
+      <div>
+        <p class="eyebrow">About</p>
+        <h2 id="about-title">Reliable data, built with care</h2>
+      </div>
+      <div class="about__text">
+        <p>I'm a data engineer with a First-Class degree in Computer Science, currently completing an MSc at the Nigerian Defence Academy. My work has mostly been in health, agriculture and education programmes across northern Nigeria, where the data comes from field teams, mobile surveys and government systems, and where wrong numbers have real consequences.</p>
+        <p>That taught me what matters in data engineering: loads that are safe to rerun, models that handle late and messy data, tests that catch problems before a dashboard does, and clear communication with the people who rely on the numbers. In January 2027 I join <strong>Lafiya Nigeria</strong> as a remote Data Engineer.</p>
+        <p>I also teach. I've recorded national data engineering and machine learning courses for Data Science Nigeria and taught data cohorts for the Click-On Kaduna fellowship.</p>
+      </div>
+    </div>
+  </section>
 
-                    <div class="work__container bd-grid">
-                    <a href="https://github.com/Mudathir-Salahudeen/End-to-End-Data-Integration-and-API-Development-on-Azure" class="work__img">
-                        <img src="assets/img/Geost4r Pipeline.png" alt="">
-                        <div class="work__title"><strong>
-                            <h4 style="text-align: center;">Data Engineering: End-to-End Data Integration and API Development on Azure</h4>
-                            </strong></div>
-                    </a>
-                    
-                    <a href="https://github.com/Mudathir-Salahudeen/Deep-Learning-Convolutional-Neural-Networks" class="work__img">
-                            <img src="assets/img/CNN_image.png" alt="">
-                            <div class="work__title"><strong>
-                                <h4 style="text-align: center;">Deep Learning: Image classification using Convolutional Nueral Networks (Python) </h4>
-                            </strong></div>
-                        </a>
+  <!-- EXPERIENCE -->
+  <section class="experience" id="experience" aria-labelledby="exp-title">
+    <div class="wrap">
+      <p class="eyebrow">Experience</p>
+      <h2 id="exp-title">Where I've built</h2>
+      <ol class="timeline">
+        <li>
+          <div class="timeline__meta"><span class="tag tag--new">Starting Jan 2027</span><span>Remote</span></div>
+          <h3>Data Engineer <span>· Lafiya Nigeria</span></h3>
+          <p>Joining to build and maintain the pipeline that moves SurveyCTO data on family-planning counselling into PostgreSQL on GCP Cloud SQL, and the Metabase dashboards that programme teams use to monitor it.</p>
+        </li>
+        <li>
+          <div class="timeline__meta"><span>Feb 2026 – present</span></div>
+          <h3>Programme Officer – Data Engineering <span>· Natview Foundation for Technology and Innovation</span></h3>
+          <ul>
+            <li>Run the production pipeline for a longitudinal study collecting data every two weeks from <strong>130 facilities across 6 LGAs</strong>: extract from ODK Central with pyODK, clean and validate in Python, load into PostgreSQL and staging layers for dashboards and analysis.</li>
+            <li>Rebuilt the Kaduna State RMNCAH-N performance scorecard from a Power BI report into a hosted web application with a KPI dashboard and admin data uploads.</li>
+            <li>Level 2 support for backend, API and integration issues during critical reporting cycles; query, index and schema tuning for reporting.</li>
+          </ul>
+        </li>
+        <li>
+          <div class="timeline__meta"><span>Jan 2024 – Jan 2026</span></div>
+          <h3>Operational Data Analyst <span>· NFTI</span></h3>
+          <ul>
+            <li>Designed Azure Data Factory ETL pipelines feeding dashboards used by <strong>100+ stakeholders</strong>.</li>
+            <li>Automated ODK field-data transformation for near-real-time Power BI reporting, cutting manual effort by <strong>60%</strong>.</li>
+            <li>Built Node.js APIs over PostgreSQL and MongoDB, cutting data retrieval times by <strong>40%</strong>.</li>
+          </ul>
+        </li>
+        <li>
+          <div class="timeline__meta"><span>Apr 2025 – Dec 2025</span></div>
+          <h3>Data Analyst Consultant, GeoST4R <span>· NFTI</span></h3>
+          <p>Built pipelines that digitised <strong>500+ paper microplans</strong> into a central PostgreSQL database for health planning in Kano State; led field data validation with Pathfinder, GRID3 and government partners.</p>
+        </li>
+        <li>
+          <div class="timeline__meta"><span>Aug 2024 – Mar 2025</span></div>
+          <h3>Research Associate <span>· Natview Longitudinal Study</span></h3>
+          <p>Multi-round data collection and pipelines that improved data accuracy and consistency by <strong>over 60%</strong>; co-authored technical reports.</p>
+        </li>
+        <li>
+          <div class="timeline__meta"><span>Dec 2024 – Aug 2025</span><span>Remote</span></div>
+          <h3>Data Engineering &amp; Azure ML Consultant <span>· Data Science Nigeria</span></h3>
+          <p>Developed and recorded 25 hours of data engineering and machine learning training for the national 3MTT DeepTech_Ready programme.</p>
+        </li>
+        <li>
+          <div class="timeline__meta"><span>Oct 2023 – present</span><span>Remote</span></div>
+          <h3>Project Manager / Scrum Master <span>· Elavayt International Limited</span></h3>
+          <p>Agile delivery for cross-functional engineering teams; Python scraping tools and an LLM chat application.</p>
+        </li>
+        <li>
+          <div class="timeline__meta"><span>Feb 2023 – Dec 2023</span></div>
+          <h3>Junior Data Analyst (Intern) <span>· NFTI</span></h3>
+          <p>DHIS2 to Azure SQL pipelines and Power BI dashboards for Kaduna State health programmes.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
 
-                    <a href="https://github.com/Mudathir-Salahudeen/ML-Natural-Language-Processing" class="work__img">
-                        <img src="assets/img/sentiment_analysis_image.png" alt="">
-                        <div class="work__title"><strong>
-                            <h4 style="text-align: center;">NLP: Sentiment Analysis on Restaurant Reviews using Natural Language Processing (Python) </h4>
-                        </strong></div>
-                    </a>
+  <!-- PROJECTS -->
+  <section class="projects" id="projects" aria-labelledby="proj-title">
+    <div class="wrap">
+      <p class="eyebrow">Projects</p>
+      <h2 id="proj-title">Pipelines I've built</h2>
+      <p class="section-lead">Each card shows how data moves through the project.</p>
 
-                    <a href="https://github.com/Mudathir-Salahudeen/ML-Naive-Bayes-Classification-Model" class="work__img">
-                        <img src="assets/img/Naive_bayes_image.jpg" alt="">
-                        <div class="work__title"><strong>
-                            <h4 style="text-align: center;">Classification: Using Naive Bayes for Classifying Purchase (Python)</h4>
-                        </strong></div>
-                    </a>
+      <div class="cards">
+        <article class="card card--feature">
+          <div class="mini mini--lg" data-steps="Daily exports|Load raw|PostgreSQL|dbt|Scorecards"></div>
+          <div class="card__body">
+            <p class="card__kicker">Open source · Dec 2026</p>
+            <h3>Delivery Data Pipeline</h3>
+            <p>An end-to-end batch pipeline for an on-demand delivery marketplace. It loads daily batches idempotently, removes duplicate app events, handles deliveries confirmed a day late with an incremental fact table, and keeps Type 2 vendor history so every order uses the commission rate in force when it was placed.</p>
+            <ul class="facts">
+              <li><strong>0</strong> differences between incremental runs and a full rebuild across 43,910 orders</li>
+              <li><strong>61</strong> automated dbt tests · CI on every push · Airflow DAG</li>
+            </ul>
+            <ul class="tags"><li>Python</li><li>PostgreSQL</li><li>dbt</li><li>Airflow</li><li>GitHub Actions</li></ul>
+            <a class="card__link" href="https://github.com/Mudathir-Salahudeen/delivery-data-pipeline" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+        </article>
 
-                    
-                    <a href="https://github.com/Mudathir-Salahudeen/An-Enhanced-Item-Based-Movie-Recommendation-System-And-Analytics-Dashboard-IMDB-5000-Dataset-" class="work__img">
-                        <img src="assets/img/recommendation.jpg" alt="">
-                        <div class="work__title"><strong>
-                            <h4 style="text-align: center;">An Enhanced Item Based Movie Recommendation System And Analytics Dashboard using KNN (Python)</h4>
-                        </strong></div>
-                    </a>
-                    <a href="https://github.com/Mudathir-Salahudeen/Shopper-Prediction-with-Machine-Learning-in-R" class="work__img">
-                        <img src="assets/img/customer_prediction.png" alt="">
-                        <div class="work__title"><strong>
-                            <h4 style="text-align: center;">Shopper Prediction with Machine Learning in R</h4>
-                        </strong></div>
-                    </a>
-                   <!-- <a href="" class="work__img">
-                        <img src="assets/img/work4.jpg" alt="">
-                    </a>
-                    <a href="" class="work__img">
-                        <img src="assets/img/work5.jpg" alt="">
-                    </a>
-                    <a href="" class="work__img">
-                        <img src="assets/img/work6.jpg" alt="">
-                    </a> -->
-                </div>
-            </section>
-            <section class="work section" id="publications">
-                <h2 class="section-title">Publications</h2>
+        <article class="card">
+          <div class="mini" data-steps="ODK Central|pyODK|Clean &amp; validate|PostgreSQL|Dashboards"></div>
+          <div class="card__body">
+            <p class="card__kicker">Production · NFTI</p>
+            <h3>Longitudinal Study Pipeline</h3>
+            <p>The production pipeline behind a health study that collects data every two weeks from 130 facilities across six LGAs, feeding dashboards and analysis. I also prototyped a database-backed web portal to replace manual reporting ahead of the study's expansion.</p>
+            <ul class="tags"><li>pyODK</li><li>Python</li><li>PostgreSQL</li><li>Azure</li></ul>
+          </div>
+        </article>
 
-                <div class="work__container bd-grid">
-                    <a href="https://afit.edu.ng/home/iybssd-unesco-endorse-afit-1st-national-faculty-of-science-conference/" class="work__img">
-                        <img src="assets/img/publications.png" alt="">
-                        <div class="work__title"><strong>
-                            <h5 style="text-align: center;">Mobile Technology: A Panacea to Food Insecurity in Nigeria.</h5>
-                                <!-- <br> -->
-                            <h6 style="text-align: center;"><i>Salahudeen, M. M., Salawu, I. S., Mukhtar, M. A., & Abubakar, S. S. (2022). CIT_008: AFIT 1st Faculty of Science International Conference, 56.</i></h6>
-                        </strong></div>
-                    </a>
+        <article class="card">
+          <div class="mini" data-steps="Excel workbooks|Validate|Indicators|SQLite · CSV|QC reports"></div>
+          <div class="card__body">
+            <p class="card__kicker">Open source · Nov 2026</p>
+            <h3>Excel Template Automation Pipeline</h3>
+            <p>Reads batches of multi-year Excel templates, checks them against 12 configurable rules (including age-cohort consistency), calculates indicators, consolidates everything into one database and writes a QC checklist and report per submission.</p>
+            <ul class="tags"><li>Python</li><li>openpyxl</li><li>pandas</li><li>pytest</li><li>Streamlit</li></ul>
+            <a class="card__link" href="https://github.com/Mudathir-Salahudeen/education-template-pipeline" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+        </article>
 
-                    <a href="https://afit.edu.ng/home/iybssd-unesco-endorse-afit-1st-national-faculty-of-science-conference/" class="work__img">
-                        <img src="assets/img/publications.png" alt="">
-                        <div class="work__title"><strong>
-                            <h5 style="text-align: center;">Construction of Education Development Index (EDI) for Monitoring Academic Performance in the NUC program of the Air Force Institute of Technology (AFIT), Kaduna.</h5>
-                                <!-- <br> -->
-                            <h6 style="text-align: center;"><i>Salawu, I. S., Lawal, A., & Salahudeen, M. M. (2022). MST_013: AFIT 1st Faculty of Science International Conference, 99.</i></h6>
-                        </strong></div>
-                    </a>
-                    
-                </div>
-            </section>
-        
+        <article class="card">
+          <div class="mini" data-steps="NHLMIS|Warehouse stock|Power BI model|100+ DAX KPIs"></div>
+          <div class="card__body">
+            <p class="card__kicker">Kaduna State · ongoing</p>
+            <h3>Health Supply Chain Dashboard</h3>
+            <p>A Power BI model that brings 50+ tables from several state systems into one reporting layer, reconciles products and facilities across sources, and tracks order fill rate, lead time, stock and tracer-medicine availability.</p>
+            <ul class="tags"><li>Power BI</li><li>DAX</li><li>Data modelling</li></ul>
+          </div>
+        </article>
 
-            <!--===== CONTACT =====-->
-            <!-- <section class="contact section" id="contact">
-                <h2 class="section-title">Contact</h2>
+        <article class="card">
+          <div class="mini" data-steps="ODK (800+ Qs)|Python|Data Factory|SQL · MongoDB"></div>
+          <div class="card__body">
+            <p class="card__kicker">Kaduna State · 2023</p>
+            <h3>Supportive Supervision (ISS) Pipeline</h3>
+            <p>An 800+ question ODK tool used across 1,600+ health facilities, with a Python and Azure pipeline that routes submissions to Power BI, the state's HEFA facility registry and the ISS platform.</p>
+            <ul class="tags"><li>ODK</li><li>Python</li><li>Azure Data Factory</li></ul>
+            <a class="card__link" href="https://www.iss.kdbs.ng/home" target="_blank" rel="noopener">ISS platform →</a>
+          </div>
+        </article>
 
-                <div class="contact__container bd-grid">
-                    <form action="mailto:mudasalahu01@gmail.com" method="POST" enctype="text/plain" class="contact__form">
-                        <input type="text" placeholder="Name" class="contact__input">
-                        <input type="email" placeholder="Email" class="contact__input">
-                        <textarea name="" id="" cols="0" rows="10" class="contact__input"></textarea>
-                        <input type="submit" value="Send" class="contact__button button">
-                    </form>
-                </div>
-                
-            </section> -->
-        </main>
+        <article class="card">
+          <div class="mini" data-steps="MongoDB API|Data Factory|PostgreSQL|Node.js APIs|API Mgmt"></div>
+          <div class="card__body">
+            <p class="card__kicker">Azure · 2024</p>
+            <h3>Data Integration &amp; API Platform</h3>
+            <p>Extracted and transformed MongoDB data with Azure Data Factory, served PostgreSQL datasets through RESTful Node.js APIs documented with Swagger, and published them securely through Azure API Management.</p>
+            <ul class="tags"><li>Azure</li><li>Node.js</li><li>PostgreSQL</li><li>Swagger</li></ul>
+            <a class="card__link" href="https://github.com/Mudathir-Salahudeen/End-to-End-Data-Integration-and-API-Development-on-Azure" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+        </article>
 
-        <!--===== FOOTER =====-->
-        <footer class="footer">
-            
-            <p class="footer__copy">Send Me a Mail:  <br> mudasalahu01@gmail.com</p>
+        <article class="card">
+          <div class="mini" data-steps="Image upload|OCR model|Flask API|MySQL"></div>
+          <div class="card__body">
+            <p class="card__kicker">AI · 2026</p>
+            <h3>AuraOCR</h3>
+            <p>A deep-learning OCR web service that extracts text from document images and stores the results in a relational database.</p>
+            <ul class="tags"><li>PyTorch</li><li>EasyOCR</li><li>Flask</li><li>MySQL</li></ul>
+            <a class="card__link" href="https://github.com/Mudathir-Salahudeen/AuraOCR" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+        </article>
 
+        <article class="card">
+          <div class="mini" data-steps="Git push|GitHub Actions|Hugging Face|Web app"></div>
+          <div class="card__body">
+            <p class="card__kicker">MLOps · 2024</p>
+            <h3>Text Summarisation MLOps Pipeline</h3>
+            <p>A transformer summarisation model served as a web app, with CI/CD in GitHub Actions that deploys automatically to Hugging Face Spaces.</p>
+            <ul class="tags"><li>Transformers</li><li>Gradio</li><li>CI/CD</li></ul>
+            <a class="card__link" href="https://github.com/Mudathir-Salahudeen/mlops-hf-text-summarizer" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
 
-            <div class="footer__social">
-                <a href="https://www.linkedin.com/in/mudathir-salahudeen-49499a1a1/" class="footer__icon"><i class='bx bxl-linkedin'></i></a>
-                <a href="https://twitter.com/official_albany?lang=en" class="footer__icon"><i class="bx bxl-twitter"></i></a>
-                <a href="https://github.com/Mudathir-Salahudeen" class="footer__icon"><i class='bx bxl-github' ></i></a>
-                <a href="#" class="footer__icon"><i class='bx bxl-mail' ></i></a>
-                <!-- <a href="#" class="footer__icon"><i class='bx bxl-facebook' ></i></a>
-                <a href="#" class="footer__icon"><i class='bx bxl-instagram' ></i></a> -->
-            </div>
-            <p class="footer__copy">&#169; MudaTech Foundation. All rigths reserved</p><br>
+  <!-- SKILLS -->
+  <section class="skills" id="skills" aria-labelledby="skills-title">
+    <div class="wrap">
+      <p class="eyebrow">Skills</p>
+      <h2 id="skills-title">My toolkit</h2>
+      <div class="skill-grid">
+        <div class="skill"><h3>Languages</h3><p>Python · SQL · Node.js · Java</p></div>
+        <div class="skill"><h3>Pipelines &amp; orchestration</h3><p>dbt · Apache Airflow · Azure Data Factory · NiFi · Kafka · GitHub Actions</p></div>
+        <div class="skill"><h3>Databases &amp; warehousing</h3><p>PostgreSQL · Azure SQL · Synapse · MongoDB · MySQL · SQLite</p></div>
+        <div class="skill"><h3>Modelling &amp; quality</h3><p>Dimensional models · SCD2 · incremental models · dbt tests · freshness checks · reconciliation</p></div>
+        <div class="skill"><h3>Data sources</h3><p>ODK / ODK Central · KoboToolbox · SurveyCTO · DHIS2 · REST APIs · Excel</p></div>
+        <div class="skill"><h3>Analytics &amp; apps</h3><p>Power BI (DAX) · Metabase · Tableau · Streamlit · Flask</p></div>
+        <div class="skill"><h3>ML &amp; AI</h3><p>scikit-learn · PyTorch · TensorFlow · Hugging Face · Azure ML</p></div>
+        <div class="skill"><h3>Ways of working</h3><p>Agile / Scrum · stakeholder requirements · documentation · teaching &amp; mentoring</p></div>
+      </div>
+    </div>
+  </section>
 
-        </footer>
+  <!-- RECOGNITION -->
+  <section class="recognition" aria-labelledby="rec-title">
+    <div class="wrap rec__grid">
+      <div>
+        <p class="eyebrow">Recognition</p>
+        <h2 id="rec-title">Awards &amp; publications</h2>
+      </div>
+      <ul class="rec__list">
+        <li><strong>1st Place</strong>, Microsoft National AgroTech Software Hackathon, with Microsoft seed funding for SELL HARVEST (2022)</li>
+        <li><strong>First Class Honours</strong>, BSc Computer Science, Usmanu Danfodiyo University (GPA 4.51/5.0)</li>
+        <li><strong>Co-author</strong>, “A Patient Similarity Graph Neural Network for Cardiovascular Disease Prediction”, ICCAIT 2025, Ahmadu Bello University</li>
+        <li><strong>Lead author</strong>, “Mobile technology: A panacea to food insecurity in Nigeria”, AFIT Faculty of Science Conference (2022) · <a href="https://doi.org/10.48550/arXiv.2407.16614" target="_blank" rel="noopener">arXiv</a></li>
+      </ul>
+    </div>
+  </section>
 
+  <!-- CONTACT -->
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap contact__box">
+      <p class="eyebrow">Contact</p>
+      <h2 id="contact-title">Need data you can trust? Let's talk.</h2>
+      <p class="section-lead">I'm open to data engineering roles and projects, remote or hybrid.</p>
+      <div class="contact__links">
+        <a class="btn" href="mailto:mudasalahu01@gmail.com">mudasalahu01@gmail.com</a>
+        <a class="btn btn--ghost" href="https://www.linkedin.com/in/mudathir-salahudeen-49499a1a1/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn--ghost" href="https://github.com/Mudathir-Salahudeen" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn--ghost" href="assets/cv/Mudathir_Salahudeen_Data_Engineer_CV.pdf" download>Download CV</a>
+      </div>
+    </div>
+  </section>
 
-        <!--===== SCROLL REVEAL =====-->
-        <script src="https://unpkg.com/scrollreveal"></script>
+</main>
 
-        <!--===== MAIN JS =====-->
-        <script src="assets/js/main.js"></script>
-    </body>
+<footer class="footer">
+  <div class="wrap">© <span id="year">2026</span> Mudathir Muhammad Salahudeen</div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+</body>
 </html>

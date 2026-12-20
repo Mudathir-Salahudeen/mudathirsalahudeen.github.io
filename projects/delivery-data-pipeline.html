@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case study: Delivery Data Pipeline | Mudathir Salahudeen</title>
+  <meta name="description" content="How I designed a tested batch pipeline for an on-demand delivery marketplace with Python, PostgreSQL, dbt and Airflow: idempotent loads, late-arriving events, SCD2 history and CI.">
+  <link rel="canonical" href="https://mudathir-salahudeen.github.io/mudathirsalahudeen.github.io/projects/delivery-data-pipeline.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Case study: Delivery Data Pipeline">
+  <meta property="og:description" content="Idempotent loads, late-arriving events, SCD2 history, 61 dbt tests and CI: how and why.">
+  <meta property="og:image" content="https://mudathir-salahudeen.github.io/mudathirsalahudeen.github.io/assets/img/social-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/styles.css?v=14">
+</head>
+<body class="case-page">
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a class="logo" href="../" aria-label="Mudathir Salahudeen, home">MS<span>.</span></a>
+    <nav aria-label="Main">
+      <ul class="nav__links nav__links--always">
+        <li><a href="../#projects">← All projects</a></li>
+        <li><a class="btn btn--small" href="https://github.com/Mudathir-Salahudeen/delivery-data-pipeline" target="_blank" rel="noopener">View code</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <article class="case wrap">
+    <p class="case__kicker">Case study · Open source · December 2026</p>
+    <h1>Delivery Data Pipeline</h1>
+    <p class="case__lead">An end-to-end batch pipeline for an on-demand delivery marketplace that turns messy daily app exports into tested tables for operations, finance and product teams. Built with Python, PostgreSQL, dbt and Airflow, and checked on every push by CI.</p>
+
+    <ul class="case__facts">
+      <li><strong>0</strong><span>differences between daily incremental runs and a full rebuild, across 43,910 orders</span></li>
+      <li><strong>806</strong><span>late-arriving events applied correctly</span></li>
+      <li><strong>61</strong><span>automated data tests on every build</span></li>
+      <li><strong>1m 14s</strong><span>full CI run against a fresh PostgreSQL</span></li>
+    </ul>
+
+    <div class="case__figure mini" data-flow="Source::Daily exports::orders · events|Ingest::Python loader::idempotent COPY|Store::PostgreSQL::raw → marts|Model::dbt::SCD2 · 61 tests|Serve::Scorecards::on-time · revenue" data-orch="Airflow DAG · daily · CI on every push"></div>
+
+    <p class="case__note">All data is synthetic. I wrote a generator that produces realistic daily batches for a Lagos marketplace (orders, app events, payments, vendors, customers and riders), including the problems real pipelines have to handle.</p>
+
+    <h2>The problem</h2>
+    <p>Delivery companies live on a few numbers: how fast orders arrive, how many are on time, how many are cancelled, and how much commission each vendor earns. Those numbers come from app data that is never clean:</p>
+    <ul>
+      <li><strong>Duplicate events.</strong> Phones on weak networks resend the same "delivered" event.</li>
+      <li><strong>Late events.</strong> A rider's delivery confirmation syncs the next morning, after yesterday's batch has already been processed.</li>
+      <li><strong>Changing reference data.</strong> A vendor's commission rate changes, but last month's orders must still use last month's rate.</li>
+      <li><strong>Reruns.</strong> A failed job gets rerun, and a careless pipeline loads the same day twice.</li>
+    </ul>
+    <p>I wanted to build a pipeline where every one of those cases produces the right answer, and to prove it.</p>
+
+    <h2>Architecture</h2>
+    <p>Each day's export lands as CSV files. A Python loader copies them into a <code>raw</code> schema in PostgreSQL, keeping every value as text exactly as received. dbt then builds three layers on top:</p>
+    <div class="case__table-wrap">
+      <table class="case__table">
+        <thead><tr><th>Layer</th><th>What it does</th><th>Models</th></tr></thead>
+        <tbody>
+          <tr><td>Staging</td><td>Types, cleans and deduplicates each source</td><td><code>stg_orders</code>, <code>stg_order_events</code>, <code>stg_payments</code>, …</td></tr>
+          <tr><td>Intermediate</td><td>Business logic: one timeline and one money summary per order</td><td><code>int_order_timeline</code>, <code>int_order_financials</code></td></tr>
+          <tr><td>Marts</td><td>Facts, dimensions and daily scorecards for dashboards</td><td><code>fct_orders</code>, <code>dim_vendor_history</code>, <code>agg_daily_area_performance</code>, …</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Airflow runs it daily at 02:30: <code>load_raw_batch → dbt_source_freshness → dbt_build</code>, with retries, a timeout and no overlapping runs.</p>
+
+    <h2>Key decisions</h2>
+
+    <h3>1. Make every load safe to rerun</h3>
+    <p>The loader deletes the batch date's rows and reloads them in a single transaction, and records each load in a <code>load_audit</code> table. Running a day twice gives exactly the same database as running it once. Raw tables keep text, so a single bad value never stops a load; typing happens in staging, where it can be tested.</p>
+
+    <h3>2. Handle late data with an incremental model and a lookback window</h3>
+    <p><code>fct_orders</code> is incremental, so daily runs stay fast as history grows. A naive incremental model would only process new orders and miss a delivery confirmed a day late. Instead, every run reprocesses the last few days (<code>lookback_days: 3</code>) and replaces those orders by key. Late events are picked up automatically, and the window is one variable to tune.</p>
+
+    <h3>3. Rebuild history from the exports instead of using a dbt snapshot</h3>
+    <p>My first version tracked vendor changes with a dbt snapshot. It worked day to day, but when I backfilled 60 days at once, orders from before a vendor's last change had <em>no</em> commission rate. A snapshot only records history from the moments it actually runs, so a backfill loses everything in between.</p>
+    <p>I replaced it with <code>dim_vendor_history</code>, a Type 2 dimension rebuilt from every daily vendor export: a new version starts whenever commission rate, status or category changes. Because it's derived from the raw batches, backfills and reruns always give the same complete history. Each order joins to the version that was valid when it was placed.</p>
+
+    <h3>4. Treat data quality as part of the build</h3>
+    <p>61 tests run on every <code>dbt build</code>: unique and not-null keys, relationships between tables, accepted values, and business rules such as "a delivered order is placed before it's delivered" and "a cancelled paid order is fully refunded". The payment reconciliation test is a warning rather than an error, so Finance can investigate a mismatch without stopping everyone else's dashboards. Source freshness warns if no batch has arrived for 26 hours.</p>
+
+    <h2>How I verified it</h2>
+    <p>I loaded 55 days and rebuilt everything, then ran the last five days one at a time, the way the daily schedule would. I compared the result with a full rebuild of all 60 days, row by row: <strong>0 differences</strong> across 43,910 orders, including 806 events that arrived in a later batch than their order. I also ran the Airflow DAG end to end on Airflow 3.1, and GitHub Actions runs the whole pipeline against a fresh PostgreSQL on every push.</p>
+
+    <h2>Results</h2>
+    <p>The daily area scorecard shows what an operations team would look at each morning (60 days of synthetic data):</p>
+    <div class="case__table-wrap">
+      <table class="case__table case__table--num">
+        <thead><tr><th>Area</th><th>Orders</th><th>Cancelled</th><th>On time</th><th>Median delivery</th><th>90th percentile</th></tr></thead>
+        <tbody>
+          <tr><td>Lekki</td><td>7,557</td><td>8.0%</td><td>60.6%</td><td>41.1 min</td><td>56.8 min</td></tr>
+          <tr><td>Victoria Island</td><td>7,288</td><td>7.9%</td><td>60.0%</td><td>41.2 min</td><td>57.3 min</td></tr>
+          <tr><td>Ikeja</td><td>6,355</td><td>8.3%</td><td>59.7%</td><td>41.5 min</td><td>57.0 min</td></tr>
+          <tr><td>Yaba</td><td>5,548</td><td>8.0%</td><td>61.0%</td><td>41.0 min</td><td>57.3 min</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>What I'd do at production scale</h2>
+    <ul>
+      <li>Move the warehouse to BigQuery or Snowflake and partition <code>fct_orders</code> by date, so the lookback only scans recent partitions.</li>
+      <li>Land events from a stream (for example Kafka) into the raw layer instead of daily files, while keeping the same dbt models.</li>
+      <li>Send test failures and freshness warnings to Slack, and add row-count anomaly checks.</li>
+      <li>Publish dbt docs so analysts can browse lineage and column definitions themselves.</li>
+    </ul>
+
+    <div class="case__cta">
+      <a class="btn" href="https://github.com/Mudathir-Salahudeen/delivery-data-pipeline" target="_blank" rel="noopener">View the code on GitHub</a>
+      <a class="btn btn--ghost" href="../#projects">Back to all projects</a>
+    </div>
+  </article>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner"><span>© <span id="year">2026</span> Mudathir Muhammad Salahudeen</span><span class="footer__links"><a href="https://github.com/Mudathir-Salahudeen" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/mudathir-salahudeen-49499a1a1/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:mudasalahu01@gmail.com">Email</a></span></div>
+</footer>
+
+<script src="../assets/js/main.js?v=13" defer></script>
+</body>
+</html>

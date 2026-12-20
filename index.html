@@ -12,7 +12,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233e6ef3'/%3E%3Cpath d='M12 44V20l10 14 10-14v24' fill='none' stroke='%23ffffff' stroke-width='5' stroke-linejoin='round'/%3E%3Ccircle cx='46' cy='32' r='6' fill='%23ffb020'/%3E%3C/svg%3E">
   <link rel="preload" href="assets/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/styles.css?v=8">
+  <link rel="stylesheet" href="assets/css/styles.css?v=10">
 </head>
 <body>
 
@@ -59,7 +59,15 @@
           <li><strong>100+</strong><span>stakeholders using my dashboards</span></li>
           <li><strong>60%</strong><span>manual work cut by automation</span></li>
         </ul>
-        <p class="trust">Data Engineer at <b>Lafiya Nigeria</b> · Data Engineering at <b>Natview Foundation</b> · Data Engineering Consultant for <b>Data Science Nigeria</b></p>
+        <div class="orgs">
+          <p class="orgs__title">Where I've worked</p>
+          <ul class="orgs__list">
+            <li><img src="assets/img/logos/lafiya.png" alt="Lafiya Nigeria" height="30"><span>Data Engineer</span></li>
+            <li><img src="assets/img/logos/natview.png" alt="Natview Foundation for Technology Innovation" height="30"><span>Data Engineering</span></li>
+            <li><img src="assets/img/logos/dsn.png" alt="Data Science Nigeria" height="30"><span>Data Engineering Consultant</span></li>
+            <li><img src="assets/img/logos/elavayt.png" alt="Elavayt" height="30"><span>Project Manager</span></li>
+          </ul>
+        </div>
       </div>
       <div class="hero__photo">
         <div class="blob" aria-hidden="true"></div>
@@ -193,12 +201,12 @@
       <h2 id="exp-title">Where I've built</h2>
       <ol class="timeline">
         <li>
-          <div class="timeline__meta"><span class="tag tag--new">Jan 2027 – present</span><span>Remote</span></div>
+          <div class="timeline__meta"><img class="org-logo" src="assets/img/logos/lafiya.png" alt="Lafiya Nigeria" height="22"><span class="tag tag--new">Jan 2027 – present</span><span>Remote</span></div>
           <h3>Data Engineer <span>· Lafiya Nigeria</span></h3>
           <p>Build and maintain the pipeline that moves SurveyCTO data on family-planning counselling into PostgreSQL on GCP Cloud SQL, and the Metabase dashboards that programme teams use to monitor it.</p>
         </li>
         <li>
-          <div class="timeline__meta"><span>Feb 2026 – present</span></div>
+          <div class="timeline__meta"><img class="org-logo" src="assets/img/logos/natview.png" alt="Natview Foundation" height="22"><span>Feb 2026 – present</span></div>
           <h3>Programme Officer – Data Engineering <span>· Natview Foundation for Technology and Innovation</span></h3>
           <ul>
             <li>Run the production pipeline for a longitudinal study collecting data every two weeks from <strong>130 facilities across 6 LGAs</strong>: extract from ODK Central with pyODK, clean and validate in Python, load into PostgreSQL and staging layers for dashboards and analysis.</li>
@@ -207,7 +215,7 @@
           </ul>
         </li>
         <li>
-          <div class="timeline__meta"><span>Jan 2024 – Jan 2026</span></div>
+          <div class="timeline__meta"><img class="org-logo" src="assets/img/logos/natview.png" alt="Natview Foundation" height="22"><span>Jan 2024 – Jan 2026</span></div>
           <h3>Operational Data Analyst <span>· NFTI</span></h3>
           <ul>
             <li>Designed Azure Data Factory ETL pipelines feeding dashboards used by <strong>100+ stakeholders</strong>.</li>
@@ -216,27 +224,27 @@
           </ul>
         </li>
         <li>
-          <div class="timeline__meta"><span>Apr 2025 – Dec 2025</span></div>
+          <div class="timeline__meta"><img class="org-logo" src="assets/img/logos/natview.png" alt="Natview Foundation" height="22"><span>Apr 2025 – Dec 2025</span></div>
           <h3>Data Analyst Consultant, GeoST4R <span>· NFTI</span></h3>
           <p>Built pipelines that digitised <strong>500+ paper microplans</strong> into a central PostgreSQL database for health planning in Kano State; led field data validation with Pathfinder, GRID3 and government partners.</p>
         </li>
         <li>
-          <div class="timeline__meta"><span>Aug 2024 – Mar 2025</span></div>
+          <div class="timeline__meta"><img class="org-logo" src="assets/img/logos/natview.png" alt="Natview Foundation" height="22"><span>Aug 2024 – Mar 2025</span></div>
           <h3>Research Associate <span>· Natview Longitudinal Study</span></h3>
           <p>Multi-round data collection and pipelines that improved data accuracy and consistency by <strong>over 60%</strong>; co-authored technical reports.</p>
         </li>
         <li>
-          <div class="timeline__meta"><span>Dec 2024 – Aug 2025</span><span>Remote</span></div>
+          <div class="timeline__meta"><img class="org-logo" src="assets/img/logos/dsn.png" alt="Data Science Nigeria" height="22"><span>Dec 2024 – Aug 2025</span><span>Remote</span></div>
           <h3>Data Engineering &amp; Azure ML Consultant <span>· Data Science Nigeria</span></h3>
           <p>Developed and recorded 25 hours of data engineering and machine learning training for the national 3MTT DeepTech_Ready programme.</p>
         </li>
         <li>
-          <div class="timeline__meta"><span>Oct 2023 – present</span><span>Remote</span></div>
+          <div class="timeline__meta"><img class="org-logo" src="assets/img/logos/elavayt.png" alt="Elavayt" height="22"><span>Oct 2023 – present</span><span>Remote</span></div>
           <h3>Project Manager / Scrum Master <span>· Elavayt International Limited</span></h3>
           <p>Agile delivery for cross-functional engineering teams; Python scraping tools and an LLM chat application.</p>
         </li>
         <li>
-          <div class="timeline__meta"><span>Feb 2023 – Dec 2023</span></div>
+          <div class="timeline__meta"><img class="org-logo" src="assets/img/logos/natview.png" alt="Natview Foundation" height="22"><span>Feb 2023 – Dec 2023</span></div>
           <h3>Junior Data Analyst (Intern) <span>· NFTI</span></h3>
           <p>DHIS2 to Azure SQL pipelines and Power BI dashboards for Kaduna State health programmes.</p>
         </li>
@@ -400,6 +408,6 @@
   <div class="wrap">© <span id="year">2026</span> Mudathir Muhammad Salahudeen</div>
 </footer>
 
-<script src="assets/js/main.js?v=8" defer></script>
+<script src="assets/js/main.js?v=9" defer></script>
 </body>
 </html>

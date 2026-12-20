@@ -110,8 +110,11 @@
     if (!reduceMotion) {
       var full = "M" + pad + " " + cy + " L" + (W - pad) + " " + cy;
       ["#3e6ef3", "#ffb020"].forEach(function (colour, k) {
-        var c = el("circle", { r: 4.5, fill: colour, "class": "packet" }, packetLayer);
-        el("animateMotion", { dur: (2.2 + n * 0.5) + "s", begin: (k * (1.1 + n * 0.25)) + "s", repeatCount: "indefinite", path: full }, c);
+        // Hidden until its animation starts, so it never sits at the corner (0,0) while waiting
+        var begin = (k * (1.1 + n * 0.25)) + "s";
+        var c = el("circle", { r: 4.5, fill: colour, "class": "packet", visibility: "hidden" }, packetLayer);
+        el("set", { attributeName: "visibility", to: "visible", begin: begin }, c);
+        el("animateMotion", { dur: (2.2 + n * 0.5) + "s", begin: begin, repeatCount: "indefinite", path: full }, c);
       });
     }
   }

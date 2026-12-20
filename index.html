@@ -12,7 +12,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233e6ef3'/%3E%3Cpath d='M12 44V20l10 14 10-14v24' fill='none' stroke='%23ffffff' stroke-width='5' stroke-linejoin='round'/%3E%3Ccircle cx='46' cy='32' r='6' fill='%23ffb020'/%3E%3C/svg%3E">
   <link rel="preload" href="assets/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/styles.css?v=5">
+  <link rel="stylesheet" href="assets/css/styles.css?v=8">
 </head>
 <body>
 
@@ -59,7 +59,7 @@
           <li><strong>100+</strong><span>stakeholders using my dashboards</span></li>
           <li><strong>60%</strong><span>manual work cut by automation</span></li>
         </ul>
-        <p class="trust">Data engineering at <b>Natview Foundation</b> · Instructor for <b>Data Science Nigeria</b> · <b>Lafiya Nigeria</b> from Jan 2027</p>
+        <p class="trust">Data Engineer at <b>Lafiya Nigeria</b> · Data Engineering at <b>Natview Foundation</b> · Data Engineering Consultant for <b>Data Science Nigeria</b></p>
       </div>
       <div class="hero__photo">
         <div class="blob" aria-hidden="true"></div>
@@ -180,7 +180,7 @@
       </div>
       <div class="about__text">
         <p>I'm a data engineer with a First-Class degree in Computer Science, currently completing an MSc at the Nigerian Defence Academy. My work has mostly been in health, agriculture and education programmes across northern Nigeria, where the data comes from field teams, mobile surveys and government systems, and where wrong numbers have real consequences.</p>
-        <p>That taught me what matters in data engineering: loads that are safe to rerun, models that handle late and messy data, tests that catch problems before a dashboard does, and clear communication with the people who rely on the numbers. In January 2027 I join <strong>Lafiya Nigeria</strong> as a remote Data Engineer.</p>
+        <p>That taught me what matters in data engineering: loads that are safe to rerun, models that handle late and messy data, tests that catch problems before a dashboard does, and clear communication with the people who rely on the numbers. I work remotely as a Data Engineer at <strong>Lafiya Nigeria</strong>.</p>
         <p>I also teach. I've recorded national data engineering and machine learning courses for Data Science Nigeria and taught data cohorts for the Click-On Kaduna fellowship.</p>
       </div>
     </div>
@@ -193,9 +193,9 @@
       <h2 id="exp-title">Where I've built</h2>
       <ol class="timeline">
         <li>
-          <div class="timeline__meta"><span class="tag tag--new">Starting Jan 2027</span><span>Remote</span></div>
+          <div class="timeline__meta"><span class="tag tag--new">Jan 2027 – present</span><span>Remote</span></div>
           <h3>Data Engineer <span>· Lafiya Nigeria</span></h3>
-          <p>Joining to build and maintain the pipeline that moves SurveyCTO data on family-planning counselling into PostgreSQL on GCP Cloud SQL, and the Metabase dashboards that programme teams use to monitor it.</p>
+          <p>Build and maintain the pipeline that moves SurveyCTO data on family-planning counselling into PostgreSQL on GCP Cloud SQL, and the Metabase dashboards that programme teams use to monitor it.</p>
         </li>
         <li>
           <div class="timeline__meta"><span>Feb 2026 – present</span></div>
@@ -249,11 +249,11 @@
     <div class="wrap">
       <p class="eyebrow">Projects</p>
       <h2 id="proj-title">Pipelines I've built</h2>
-      <p class="section-lead">Each card shows how data moves through the project.</p>
+      <p class="section-lead">Each card shows the architecture: where the data comes from, the tools it passes through, and who uses it at the end.</p>
 
       <div class="cards">
         <article class="card card--feature">
-          <div class="mini mini--lg" data-steps="Daily exports|Load raw|PostgreSQL|dbt|Scorecards"></div>
+          <div class="mini mini--lg" data-flow="Source::Daily exports::orders · events|Ingest::Python loader::idempotent COPY|Store::PostgreSQL::raw → marts|Model::dbt::SCD2 · 61 tests|Serve::Scorecards::on-time · revenue" data-orch="Airflow DAG · daily · CI on every push"></div>
           <div class="card__body">
             <p class="card__kicker">Open source · Dec 2026</p>
             <h3>Delivery Data Pipeline</h3>
@@ -268,7 +268,7 @@
         </article>
 
         <article class="card">
-          <div class="mini" data-steps="ODK Central|pyODK|Clean &amp; validate|PostgreSQL|Dashboards"></div>
+          <div class="mini" data-flow="Source::ODK Central::130 facilities|Ingest::pyODK + Python::clean · validate|Store::PostgreSQL::Azure|Serve::Dashboards::analysis sheets" data-orch="Runs every 2 weeks · 6 LGAs"></div>
           <div class="card__body">
             <p class="card__kicker">Production · NFTI</p>
             <h3>Longitudinal Study Pipeline</h3>
@@ -278,7 +278,7 @@
         </article>
 
         <article class="card">
-          <div class="mini" data-steps="Excel workbooks|Validate|Indicators|SQLite · CSV|QC reports"></div>
+          <div class="mini" data-flow="Source::Excel templates::many countries|Validate::Python rules::12 checks|Model::Indicators::GER · NER · GPI|Store::SQLite · Stata::consolidated|Serve::QC reports::per submission" data-orch="pytest · 14 automated tests"></div>
           <div class="card__body">
             <p class="card__kicker">Open source · Nov 2026</p>
             <h3>Excel Template Automation Pipeline</h3>
@@ -289,7 +289,7 @@
         </article>
 
         <article class="card">
-          <div class="mini" data-steps="NHLMIS|Warehouse stock|Power BI model|100+ DAX KPIs"></div>
+          <div class="mini" data-flow="Source::State systems::NHLMIS · KSPHCB|Model::Power BI model::50+ tables|Metrics::DAX measures::100+ KPIs|Serve::State dashboard::fill rate · lead time"></div>
           <div class="card__body">
             <p class="card__kicker">Kaduna State · ongoing</p>
             <h3>Health Supply Chain Dashboard</h3>
@@ -299,7 +299,7 @@
         </article>
 
         <article class="card">
-          <div class="mini" data-steps="ODK (800+ Qs)|Python|Data Factory|SQL · MongoDB"></div>
+          <div class="mini" data-flow="Source::ODK form::1,600+ facilities|Ingest::Python::ODK Central API|Transform::Data Factory::Azure ETL|Serve::Azure SQL · Mongo::HEFA · ISS"></div>
           <div class="card__body">
             <p class="card__kicker">Kaduna State · 2023</p>
             <h3>Supportive Supervision (ISS) Pipeline</h3>
@@ -310,7 +310,7 @@
         </article>
 
         <article class="card">
-          <div class="mini" data-steps="MongoDB API|Data Factory|PostgreSQL|Node.js APIs|API Mgmt"></div>
+          <div class="mini" data-flow="Source::MongoDB API::app data|Ingest::Data Factory::extract · transform|Store::PostgreSQL::Azure|Serve::REST APIs::Swagger · APIM"></div>
           <div class="card__body">
             <p class="card__kicker">Azure · 2024</p>
             <h3>Data Integration &amp; API Platform</h3>
@@ -321,7 +321,7 @@
         </article>
 
         <article class="card">
-          <div class="mini" data-steps="Image upload|OCR model|Flask API|MySQL"></div>
+          <div class="mini" data-flow="Source::Image upload::Flask web app|Model::OCR model::PyTorch · EasyOCR|Store::MySQL::SQLAlchemy|Serve::Text results::Gunicorn"></div>
           <div class="card__body">
             <p class="card__kicker">AI · 2026</p>
             <h3>AuraOCR</h3>
@@ -332,7 +332,7 @@
         </article>
 
         <article class="card">
-          <div class="mini" data-steps="Git push|GitHub Actions|Hugging Face|Web app"></div>
+          <div class="mini" data-flow="Source::Git push::model code|Build::GitHub Actions::CI/CD|Deploy::Hugging Face::Spaces|Serve::Web app::Gradio · Transformers"></div>
           <div class="card__body">
             <p class="card__kicker">MLOps · 2024</p>
             <h3>Text Summarisation MLOps Pipeline</h3>
@@ -400,6 +400,6 @@
   <div class="wrap">© <span id="year">2026</span> Mudathir Muhammad Salahudeen</div>
 </footer>
 
-<script src="assets/js/main.js?v=5" defer></script>
+<script src="assets/js/main.js?v=8" defer></script>
 </body>
 </html>

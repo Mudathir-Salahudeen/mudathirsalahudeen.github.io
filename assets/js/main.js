@@ -44,29 +44,88 @@
     }
   }
 
-  /* ---------- Mini pipelines on project cards ---------- */
-  document.querySelectorAll(".mini[data-steps]").forEach(function (box) {
-    var steps = box.getAttribute("data-steps").split("|");
-    var lg = box.classList.contains("mini--lg");
-    var w = lg ? 380 : 520, h = 110, pad = lg ? 40 : 48, y = 46;
-    var svg = el("svg", { viewBox: "0 0 " + w + " " + h, role: "img", "aria-label": "Data flow: " + steps.join(" to ") }, box);
-    var gap = (w - pad * 2) / (steps.length - 1);
-    var d = "M" + pad + " " + y + " L" + (w - pad) + " " + y;
-    el("path", { d: d, "class": "m-line" }, svg);
-    el("path", { d: d, "class": "m-flow" }, svg);
-    steps.forEach(function (s, i) {
-      var x = pad + gap * i;
-      el("circle", { cx: x, cy: y, r: 9, "class": "m-node" + (i === steps.length - 1 ? " last" : "") }, svg);
-      var t = el("text", { x: x, y: y + 34, "class": "m-label" }, svg);
-      t.textContent = s.replace(/&amp;/g, "&");
-    });
-    if (!reduceMotion) {
-      for (var k = 0; k < 2; k++) {
-        var c = el("circle", { r: 5, fill: k ? "#ffb020" : "#3e6ef3", "class": "packet" }, svg);
-        el("animateMotion", { dur: "3.2s", begin: (k * 1.6) + "s", repeatCount: "indefinite", path: d }, c);
-      }
+  /* ---------- Architecture diagrams on project cards ----------
+     data-flow="Stage::Tool::detail|Stage::Tool::detail|..."  data-orch="optional scheduler line"
+     Drawn at the card's real width so text stays a fixed, readable size. */
+  function fitText(t, maxW, minSize) {
+    var size = parseFloat(getComputedStyle(t).fontSize);
+    while (t.getComputedTextLength() > maxW && size > minSize) {
+      size -= 0.5;
+      t.style.fontSize = size + "px";
     }
+  }
+
+  function drawArchitecture(box) {
+    box.innerHTML = "";
+    var steps = box.getAttribute("data-flow").split("|").map(function (x) {
+      var p = x.split("::");
+      return { stage: p[0], label: p[1], sub: p[2] || "" };
+    });
+    var orch = box.getAttribute("data-orch");
+    var n = steps.length;
+    var cs = getComputedStyle(box);
+    var W = Math.min(880, box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight));
+    if (W < 200) return;
+    var pad = 2, gap = Math.max(14, Math.min(30, W * 0.04));
+    var bw = (W - pad * 2 - gap * (n - 1)) / n, bh = 60;
+    var top = orch ? 48 : 8, H = top + bh + 30;
+    var svg = el("svg", { width: W, height: H, viewBox: "0 0 " + W + " " + H, role: "img",
+      "aria-label": "Architecture: " + steps.map(function (s) { return s.label; }).join(" to ") + (orch ? ". " + orch : "") }, box);
+    var pipesLayer = el("g", {}, svg), nodesLayer = el("g", {}, svg), packetLayer = el("g", {}, svg);
+    var cy = top + bh / 2;
+
+    if (orch) {
+      var ot = el("text", { x: W / 2, y: 17, "class": "a-orch-text" }, nodesLayer);
+      ot.textContent = orch;
+      var ow = Math.min(W - 4, ot.getComputedTextLength() + 28);
+      var orect = el("rect", { x: (W - ow) / 2, y: 4, width: ow, height: 26, rx: 7, "class": "a-orch" }, nodesLayer);
+      nodesLayer.insertBefore(orect, ot);
+    }
+
+    steps.forEach(function (st, i) {
+      var x = pad + i * (bw + gap);
+      var kind = /store/i.test(st.stage) ? "store" : (i === 0 || i === n - 1) ? "edge" : "step";
+      el("rect", { x: x, y: top, width: bw, height: bh, rx: 9, "class": "a-box a-box--" + kind }, nodesLayer);
+      var t1 = el("text", { x: x + bw / 2, y: top + (st.sub ? 24 : bh / 2), "class": "a-label a-label--" + kind }, nodesLayer);
+      t1.textContent = st.label;
+      fitText(t1, bw - 10, 9);
+      if (st.sub) {
+        var t2 = el("text", { x: x + bw / 2, y: top + 42, "class": "a-sub a-sub--" + kind }, nodesLayer);
+        t2.textContent = st.sub;
+        fitText(t2, bw - 10, 8);
+      }
+      var t3 = el("text", { x: x + bw / 2, y: top + bh + 20, "class": "a-stage" }, nodesLayer);
+      t3.textContent = st.stage.toUpperCase();
+      fitText(t3, bw + gap - 4, 7);
+      if (orch && kind === "step") {
+        el("path", { d: "M" + (x + bw / 2) + " 30 L" + (x + bw / 2) + " " + top, "class": "a-orch-line" }, pipesLayer);
+      }
+      if (i < n - 1) {
+        var d = "M" + (x + bw) + " " + cy + " L" + (x + bw + gap) + " " + cy;
+        el("path", { d: d, "class": "a-pipe" }, pipesLayer);
+        el("path", { d: d, "class": "a-flow" }, pipesLayer);
+      }
+    });
+
+    if (!reduceMotion) {
+      var full = "M" + pad + " " + cy + " L" + (W - pad) + " " + cy;
+      ["#3e6ef3", "#ffb020"].forEach(function (colour, k) {
+        var c = el("circle", { r: 4.5, fill: colour, "class": "packet" }, packetLayer);
+        el("animateMotion", { dur: (2.2 + n * 0.5) + "s", begin: (k * (1.1 + n * 0.25)) + "s", repeatCount: "indefinite", path: full }, c);
+      });
+    }
+  }
+
+  var archBoxes = document.querySelectorAll(".mini[data-flow]");
+  function drawAll() { archBoxes.forEach(drawArchitecture); }
+  var lastWidth = window.innerWidth, resizeTimer;
+  window.addEventListener("resize", function () {
+    if (window.innerWidth === lastWidth) return;
+    lastWidth = window.innerWidth;
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(drawAll, 150);
   });
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(drawAll); } else { drawAll(); }
 
   /* ---------- Status ticker ---------- */
   var ticker = document.getElementById("ticker");

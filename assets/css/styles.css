@@ -157,8 +157,8 @@ h2::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; margi
 .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-top: 2.6rem; }
 .card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 4px 16px rgba(13, 22, 47, .05); transition: box-shadow .3s, transform .3s; }
 .card:hover { box-shadow: 0 10px 36px rgba(0, 0, 0, .12); transform: translateY(-3px); }
-.card--feature { grid-column: span 2; display: grid; grid-template-columns: 1fr 1.1fr; }
-.card--feature .mini { height: 100%; min-height: 220px; border-bottom: 0; border-right: 1px solid var(--line); }
+.card--feature { grid-column: span 2; }
+.card--feature .mini { padding: 24px 40px 12px; }
 .card__body { padding: 1.3rem 1.5rem 1.5rem; display: flex; flex-direction: column; flex: 1; }
 .card__body p { color: var(--muted); font-size: .94rem; }
 .card__kicker { font-size: .72rem !important; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--blue) !important; margin-bottom: .4rem !important; }
@@ -168,14 +168,26 @@ h2::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; margi
 .tags { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; margin: auto 0 1rem; }
 .tags li { font-size: .74rem; font-weight: 500; color: var(--blue); background: var(--blue-soft); border-radius: .4rem; padding: .15rem .6rem; }
 .card__link { font-weight: 600; font-size: .92rem; }
-.mini { background: #fbfcff; border-bottom: 1px solid var(--line); height: 120px; display: flex; align-items: center; justify-content: center; padding: 0 10px;
+.mini { background: #fbfcff; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: center; padding: 18px 16px 10px;
   background-image: radial-gradient(circle, #e8edf9 1px, transparent 1.2px); background-size: 18px 18px; }
-.mini svg { width: 100%; height: auto; max-height: 100%; overflow: visible; }
-.mini .m-line { stroke: #dfe7fd; stroke-width: 4; fill: none; }
-.mini .m-flow { stroke: var(--blue); stroke-width: 2; fill: none; stroke-dasharray: 3 9; animation: dash 1s linear infinite; opacity: .6; }
-.mini .m-node { fill: #fff; stroke: var(--blue); stroke-width: 2.5; }
-.mini .m-node.last { fill: var(--blue); }
-.mini .m-label { fill: var(--muted); font: 500 10.5px var(--font); text-anchor: middle; }
+.mini { min-height: 110px; }
+.mini svg { display: block; overflow: visible; }
+.mini .a-box { stroke-width: 1.5; }
+.mini .a-box--edge { fill: #fff; stroke: var(--blue-mid); }
+.mini .a-box--step { fill: var(--blue); stroke: var(--blue); }
+.mini .a-box--store { fill: var(--navy); stroke: var(--navy); }
+.mini .a-label { font: 600 13px var(--font); text-anchor: middle; dominant-baseline: middle; fill: var(--navy); }
+.mini .a-label--step, .mini .a-label--store { fill: #fff; }
+.mini .a-sub { font: 400 11px var(--font); text-anchor: middle; dominant-baseline: middle; fill: var(--muted); }
+.mini .a-sub--step { fill: rgba(255, 255, 255, .85); }
+.mini .a-sub--store { fill: rgba(255, 255, 255, .7); }
+.mini .a-stage { font: 600 9.5px var(--font); letter-spacing: .14em; text-anchor: middle; fill: var(--muted); }
+.mini .a-pipe { stroke: #dfe7fd; stroke-width: 6; stroke-linecap: round; fill: none; }
+.mini .a-flow { stroke: var(--blue); stroke-width: 1.6; stroke-dasharray: 3 6; fill: none; animation: dash 1s linear infinite; opacity: .6; }
+.mini .a-orch { fill: #fff8e8; stroke: var(--amber); stroke-width: 1.2; }
+.mini .a-orch-text { font: 500 11.5px var(--font); text-anchor: middle; dominant-baseline: middle; fill: var(--navy); }
+.mini .a-orch-line { stroke: var(--amber); stroke-width: 1.2; stroke-dasharray: 4 4; fill: none; animation: dash 1.6s linear infinite; }
+.mini .packet { pointer-events: none; }
 
 /* Skills */
 .skill-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
@@ -204,8 +216,8 @@ h2::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; margi
   .hero__photo { width: min(320px, 78%); order: -1; }
   .stats { grid-template-columns: repeat(2, 1fr); }
   .cards { grid-template-columns: 1fr; }
-  .card--feature { grid-column: auto; grid-template-columns: 1fr; }
-  .card--feature .mini { min-height: 140px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .card--feature { grid-column: auto; }
+  .card--feature .mini { padding: 18px 16px 10px; }
   .skill-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 760px) {

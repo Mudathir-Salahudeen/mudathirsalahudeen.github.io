@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case study: AuraOCR | Mudathir Salahudeen</title>
+  <meta name="description" content="A deep-learning OCR web service in Flask that extracts text from document images with EasyOCR and PyTorch and stores each image and its text in MySQL.">
+  <link rel="canonical" href="https://mudathir-salahudeen.github.io/mudathirsalahudeen.github.io/projects/auraocr.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mudathir-salahudeen.github.io/mudathirsalahudeen.github.io/projects/auraocr.html">
+  <meta property="og:title" content="Case study: AuraOCR">
+  <meta property="og:description" content="Flask, EasyOCR and PyTorch: upload an image, get its text, keep both in MySQL.">
+  <meta property="og:image" content="https://mudathir-salahudeen.github.io/mudathirsalahudeen.github.io/assets/img/social-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/styles.css?v=16">
+</head>
+<body class="case-page">
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a class="logo" href="../" aria-label="Mudathir Salahudeen, home">MS<span>.</span></a>
+    <nav aria-label="Main">
+      <ul class="nav__links nav__links--always">
+        <li><a href="../#projects">← All projects</a></li>
+        <li><a class="btn btn--small" href="https://github.com/Mudathir-Salahudeen/AuraOCR" target="_blank" rel="noopener">View code</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <article class="case wrap">
+    <p class="case__kicker">Case study · AI · 2026</p>
+    <h1>AuraOCR</h1>
+    <p class="case__lead">AuraOCR turns document images into searchable text. You upload an image, a deep-learning OCR model reads it, and the image and its text are stored together in a relational database so the text can be queried later.</p>
+
+    <ul class="case__facts">
+      <li><strong>1</strong><span>upload to get text from an image</span></li>
+      <li><strong>2</strong><span>related tables: images and extracted texts</span></li>
+    </ul>
+
+    <div class="case__figure mini" data-flow="Source::Image upload::Flask web app|Model::OCR model::PyTorch · EasyOCR|Store::MySQL::SQLAlchemy|Serve::Text results::Gunicorn"></div>
+
+    <h2>How it&#x27;s built</h2>
+<p>The app is split into routes, controllers, a service and models, so the OCR logic is separate from the web layer:</p>
+<ul>
+  <li><strong>Router and controller</strong> handle the upload and return the result page.</li>
+  <li><strong>OCR service</strong> wraps EasyOCR and joins the recognised lines into text.</li>
+  <li><strong>Models</strong> (SQLAlchemy) store each image and its extracted texts, with a cascade so deleting an image removes its text.</li>
+  <li><strong>Flask-Migrate</strong> manages schema changes, and the app creates its database on first start if it doesn't exist.</li>
+</ul>
+
+    <h2>Key decisions</h2>
+<h3>1. Load the model once, lazily</h3>
+<p>Loading an OCR model takes seconds and a lot of memory. The service loads it on the first request and reuses it afterwards, and uses a GPU automatically when one is available.</p>
+
+<h3>2. Keep configuration out of the code</h3>
+<p>Database host, user and password come from environment variables, with an example file in the repository and the real one ignored by Git.</p>
+
+    <h2>What I&#x27;d add next</h2>
+<ul>
+  <li>A background queue for large images, so uploads return immediately.</li>
+  <li>Storing each line's confidence score, so low-confidence text can be flagged for review.</li>
+  <li>A JSON API alongside the web page, for batch processing.</li>
+</ul>
+
+    <div class="case__cta">
+      <a class="btn" href="https://github.com/Mudathir-Salahudeen/AuraOCR" target="_blank" rel="noopener">View the code on GitHub</a>
+      <a class="btn btn--ghost" href="../#projects">Back to all projects</a>
+    </div>
+
+    <p class="case__next">Next case study: <a href="text-summarisation-mlops.html">Text Summarisation MLOps Pipeline →</a></p>
+  </article>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner"><span>© <span id="year">2026</span> Mudathir Muhammad Salahudeen</span><span class="footer__links"><a href="https://github.com/Mudathir-Salahudeen" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/mudathir-salahudeen-49499a1a1/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:mudasalahu01@gmail.com">Email</a></span></div>
+</footer>
+
+<script src="../assets/js/main.js?v=15" defer></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case study: News Scraper API | Mudathir Salahudeen</title>
+  <meta name="description" content="A Flask API that scrapes the latest Nigerian business news from Premium Times and returns structured JSON, with tests and CI.">
+  <link rel="canonical" href="https://mudathir-salahudeen.github.io/mudathirsalahudeen.github.io/projects/news-scraper-api.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mudathir-salahudeen.github.io/mudathirsalahudeen.github.io/projects/news-scraper-api.html">
+  <meta property="og:title" content="Case study: News Scraper API">
+  <meta property="og:description" content="Scrape Nigerian business news into structured JSON through a Flask API, with tests and CI.">
+  <meta property="og:image" content="https://mudathir-salahudeen.github.io/mudathirsalahudeen.github.io/assets/img/social-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/styles.css?v=16">
+</head>
+<body class="case-page">
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a class="logo" href="../" aria-label="Mudathir Salahudeen, home">MS<span>.</span></a>
+    <nav aria-label="Main">
+      <ul class="nav__links nav__links--always">
+        <li><a href="../#projects">← All projects</a></li>
+        <li><a class="btn btn--small" href="https://github.com/Mudathir-Salahudeen/premium-times-news-web-scraper" target="_blank" rel="noopener">View code</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <article class="case wrap">
+    <p class="case__kicker">Case study · Data ingestion · 2024</p>
+    <h1>News Scraper API</h1>
+    <p class="case__lead">A small ingestion service that turns a news website into data. It scrapes the latest business news from Premium Times and returns each article&#x27;s title, link, summary, author, date and image as JSON, ready to load into a database or feed a dashboard.</p>
+
+    <ul class="case__facts">
+      <li><strong>2</strong><span>endpoints: latest news and article details</span></li>
+      <li><strong>4</strong><span>automated tests, run by CI on every push</span></li>
+    </ul>
+
+    <div class="case__figure mini" data-flow="Source::News website::Premium Times|Extract::Requests · BeautifulSoup::parse articles|Serve::Flask API::JSON" data-orch="pytest · GitHub Actions"></div>
+
+    <h2>How it works</h2>
+<div class="case__table-wrap">
+  <table class="case__table">
+    <thead><tr><th>Endpoint</th><th>Returns</th></tr></thead>
+    <tbody>
+      <tr><td><code>GET /api/news</code></td><td>The latest articles: title, link, summary, author, date and image</td></tr>
+      <tr><td><code>GET /api/news/details/&lt;url&gt;</code></td><td>The full details of one article</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>The scraper is a separate module from the API, so it can also run as a scheduled job that writes to a database. Errors return clear JSON messages and HTTP status codes rather than crashing.</p>
+
+    <h2>What I&#x27;d add next</h2>
+<ul>
+  <li>A scheduled job that stores each day's articles, so the service builds a history instead of only showing the front page.</li>
+  <li>Caching, so repeated requests don't hit the website.</li>
+  <li>A test that fails loudly when the site's HTML changes, since that is how scrapers usually break.</li>
+</ul>
+
+    <div class="case__cta">
+      <a class="btn" href="https://github.com/Mudathir-Salahudeen/premium-times-news-web-scraper" target="_blank" rel="noopener">View the code on GitHub</a>
+      <a class="btn btn--ghost" href="../#projects">Back to all projects</a>
+    </div>
+
+    <p class="case__next">Next case study: <a href="delivery-data-pipeline.html">Delivery Data Pipeline →</a></p>
+  </article>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner"><span>© <span id="year">2026</span> Mudathir Muhammad Salahudeen</span><span class="footer__links"><a href="https://github.com/Mudathir-Salahudeen" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/mudathir-salahudeen-49499a1a1/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:mudasalahu01@gmail.com">Email</a></span></div>
+</footer>
+
+<script src="../assets/js/main.js?v=15" defer></script>
+</body>
+</html>

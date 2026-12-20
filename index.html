@@ -33,7 +33,7 @@
   </script>
   <link rel="preload" href="assets/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/styles.css?v=15">
+  <link rel="stylesheet" href="assets/css/styles.css?v=16">
 </head>
 <body>
 
@@ -297,12 +297,24 @@
         </article>
 
         <article class="card">
-          <div class="mini" data-flow="Source::ODK Central::130 facilities|Ingest::pyODK + Python::clean · validate|Store::PostgreSQL::Azure|Serve::Dashboards::analysis sheets" data-orch="Runs every 2 weeks · 6 LGAs"></div>
+          <div class="mini" data-flow="Source::ODK Central::130 facilities|Ingest::pyODK + Python::clean · validate|Store::SQL databases::Postgres · Azure SQL|Serve::API + web apps::analysis · operations" data-orch="Every 2 weeks · 6 LGAs · built to add states"></div>
           <div class="card__body">
             <p class="card__kicker">Production · NFTI</p>
-            <h3>Longitudinal Study Pipeline</h3>
-            <p>The production pipeline behind a health study that collects data every two weeks from 130 facilities across six LGAs, feeding dashboards and analysis. I also prototyped a database-backed web portal to replace manual reporting ahead of the study's expansion.</p>
-            <ul class="tags"><li>pyODK</li><li>Python</li><li>PostgreSQL</li><li>Azure</li></ul>
+            <h3>Longitudinal Study Data Platform</h3>
+            <p>The production pipeline behind a health study that collects data every two weeks from 130 facilities across six LGAs, plus the next layer I designed: tidy reporting tables, an analysis API serving 1.39 million answers, and a study management app with access by role and by location.</p>
+            <ul class="tags"><li>pyODK</li><li>Python</li><li>PostgreSQL</li><li>Azure SQL</li><li>Next.js</li></ul>
+            <div class="card__links"><a class="card__link" href="projects/longitudinal-study-platform.html">Read the case study →</a></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="mini" data-flow="Source::Data workbook::monthly · quarterly|Upload::Admin area::period by period|Store::SQLite::one file|Serve::Public dashboard::LGA · ward · Excel"></div>
+          <div class="card__body">
+            <p class="card__kicker">Kaduna State · 2026</p>
+            <h3>RMNCAH-N Scorecard Web App</h3>
+            <p>Rebuilt the state's maternal and child health scorecard from a Power BI report into a hosted web app: a public LGA and ward dashboard, admin uploads stored by period so corrections never touch other months, role-based accounts and an audit log.</p>
+            <ul class="tags"><li>Node.js</li><li>Express</li><li>SQLite</li><li>ExcelJS</li><li>Docker</li></ul>
+            <div class="card__links"><a class="card__link" href="projects/rmncah-scorecard.html">Read the case study →</a></div>
           </div>
         </article>
 
@@ -313,7 +325,7 @@
             <h3>Excel Template Automation Pipeline</h3>
             <p>Reads batches of multi-year Excel templates, checks them against 12 configurable rules (including age-cohort consistency), calculates indicators, consolidates everything into one database and writes a QC checklist and report per submission.</p>
             <ul class="tags"><li>Python</li><li>openpyxl</li><li>pandas</li><li>pytest</li><li>Streamlit</li></ul>
-            <a class="card__link" href="https://github.com/Mudathir-Salahudeen/education-template-pipeline" target="_blank" rel="noopener">View on GitHub →</a>
+            <div class="card__links"><a class="card__link" href="projects/education-template-pipeline.html">Read the case study →</a><a class="card__link" href="https://github.com/Mudathir-Salahudeen/education-template-pipeline" target="_blank" rel="noopener">View on GitHub →</a></div>
           </div>
         </article>
 
@@ -324,17 +336,18 @@
             <h3>Health Supply Chain Dashboard</h3>
             <p>A Power BI model that brings 50+ tables from several state systems into one reporting layer, reconciles products and facilities across sources, and tracks order fill rate, lead time, stock and tracer-medicine availability.</p>
             <ul class="tags"><li>Power BI</li><li>DAX</li><li>Data modelling</li></ul>
+            <div class="card__links"><a class="card__link" href="projects/health-supply-chain-dashboard.html">Read the case study →</a></div>
           </div>
         </article>
 
         <article class="card">
-          <div class="mini" data-flow="Source::ODK form::1,600+ facilities|Ingest::Python::ODK Central API|Transform::Data Factory::Azure ETL|Serve::Azure SQL · Mongo::HEFA · ISS"></div>
+          <div class="mini" data-flow="Source::ODK form::1,600+ facilities|Ingest::Python::ODK Central API|Transform::Azure::Blob · Data Factory|Serve::Power BI · HEFA::ISS platform"></div>
           <div class="card__body">
             <p class="card__kicker">Kaduna State · 2023</p>
             <h3>Supportive Supervision (ISS) Pipeline</h3>
             <p>An 800+ question ODK tool used across 1,600+ health facilities, with a Python and Azure pipeline that routes submissions to Power BI, the state's HEFA facility registry and the ISS platform.</p>
             <ul class="tags"><li>ODK</li><li>Python</li><li>Azure Data Factory</li></ul>
-            <a class="card__link" href="https://www.iss.kdbs.ng/home" target="_blank" rel="noopener">ISS platform →</a>
+            <div class="card__links"><a class="card__link" href="projects/iss-supervision-pipeline.html">Read the case study →</a><a class="card__link" href="https://www.iss.kdbs.ng/home" target="_blank" rel="noopener">ISS platform →</a></div>
           </div>
         </article>
 
@@ -345,7 +358,7 @@
             <h3>Data Integration &amp; API Platform</h3>
             <p>Extracted and transformed MongoDB data with Azure Data Factory, served PostgreSQL datasets through RESTful Node.js APIs documented with Swagger, and published them securely through Azure API Management.</p>
             <ul class="tags"><li>Azure</li><li>Node.js</li><li>PostgreSQL</li><li>Swagger</li></ul>
-            <a class="card__link" href="https://github.com/Mudathir-Salahudeen/End-to-End-Data-Integration-and-API-Development-on-Azure" target="_blank" rel="noopener">View on GitHub →</a>
+            <div class="card__links"><a class="card__link" href="projects/azure-data-integration-api.html">Read the case study →</a><a class="card__link" href="https://github.com/Mudathir-Salahudeen/End-to-End-Data-Integration-and-API-Development-on-Azure" target="_blank" rel="noopener">View on GitHub →</a></div>
           </div>
         </article>
 
@@ -356,7 +369,7 @@
             <h3>AuraOCR</h3>
             <p>A deep-learning OCR web service that extracts text from document images and stores the results in a relational database.</p>
             <ul class="tags"><li>PyTorch</li><li>EasyOCR</li><li>Flask</li><li>MySQL</li></ul>
-            <a class="card__link" href="https://github.com/Mudathir-Salahudeen/AuraOCR" target="_blank" rel="noopener">View on GitHub →</a>
+            <div class="card__links"><a class="card__link" href="projects/auraocr.html">Read the case study →</a><a class="card__link" href="https://github.com/Mudathir-Salahudeen/AuraOCR" target="_blank" rel="noopener">View on GitHub →</a></div>
           </div>
         </article>
 
@@ -367,7 +380,18 @@
             <h3>Text Summarisation MLOps Pipeline</h3>
             <p>A transformer summarisation model served as a web app, with CI/CD in GitHub Actions that deploys automatically to Hugging Face Spaces.</p>
             <ul class="tags"><li>Transformers</li><li>Gradio</li><li>CI/CD</li></ul>
-            <a class="card__link" href="https://github.com/Mudathir-Salahudeen/mlops-hf-text-summarizer" target="_blank" rel="noopener">View on GitHub →</a>
+            <div class="card__links"><a class="card__link" href="projects/text-summarisation-mlops.html">Read the case study →</a><a class="card__link" href="https://github.com/Mudathir-Salahudeen/mlops-hf-text-summarizer" target="_blank" rel="noopener">View on GitHub →</a></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="mini" data-flow="Source::News website::Premium Times|Extract::BeautifulSoup::parse articles|Serve::Flask API::JSON" data-orch="pytest · GitHub Actions"></div>
+          <div class="card__body">
+            <p class="card__kicker">Data ingestion · 2024</p>
+            <h3>News Scraper API</h3>
+            <p>A Flask API that scrapes the latest Nigerian business news and returns each article's title, link, summary, author, date and image as JSON, with tests run by CI on every push.</p>
+            <ul class="tags"><li>Python</li><li>BeautifulSoup</li><li>Flask</li><li>pytest</li></ul>
+            <div class="card__links"><a class="card__link" href="projects/news-scraper-api.html">Read the case study →</a><a class="card__link" href="https://github.com/Mudathir-Salahudeen/premium-times-news-web-scraper" target="_blank" rel="noopener">View on GitHub →</a></div>
           </div>
         </article>
       </div>
@@ -429,6 +453,6 @@
   <div class="wrap footer__inner"><span>© <span id="year">2026</span> Mudathir Muhammad Salahudeen</span><span class="footer__links"><a href="https://github.com/Mudathir-Salahudeen" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/mudathir-salahudeen-49499a1a1/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:mudasalahu01@gmail.com">Email</a></span></div>
 </footer>
 
-<script src="assets/js/main.js?v=14" defer></script>
+<script src="assets/js/main.js?v=15" defer></script>
 </body>
 </html>

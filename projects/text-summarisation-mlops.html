@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case study: Text Summarisation MLOps Pipeline | Mudathir Salahudeen</title>
+  <meta name="description" content="A transformer text summarisation app in Gradio, deployed to Hugging Face Spaces automatically by GitHub Actions on every push.">
+  <link rel="canonical" href="https://mudathir-salahudeen.github.io/mudathirsalahudeen.github.io/projects/text-summarisation-mlops.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mudathir-salahudeen.github.io/mudathirsalahudeen.github.io/projects/text-summarisation-mlops.html">
+  <meta property="og:title" content="Case study: Text Summarisation MLOps Pipeline">
+  <meta property="og:description" content="A transformer summariser deployed to Hugging Face Spaces by GitHub Actions on every push.">
+  <meta property="og:image" content="https://mudathir-salahudeen.github.io/mudathirsalahudeen.github.io/assets/img/social-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/styles.css?v=16">
+</head>
+<body class="case-page">
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a class="logo" href="../" aria-label="Mudathir Salahudeen, home">MS<span>.</span></a>
+    <nav aria-label="Main">
+      <ul class="nav__links nav__links--always">
+        <li><a href="../#projects">← All projects</a></li>
+        <li><a class="btn btn--small" href="https://github.com/Mudathir-Salahudeen/mlops-hf-text-summarizer" target="_blank" rel="noopener">View code</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <article class="case wrap">
+    <p class="case__kicker">Case study · MLOps · 2024</p>
+    <h1>Text Summarisation MLOps Pipeline</h1>
+    <p class="case__lead">A small end-to-end MLOps project: a transformer model that summarises text, served as a Gradio web app, and a GitHub Actions workflow that deploys every change to Hugging Face Spaces with no manual steps.</p>
+
+    <ul class="case__facts">
+      <li><strong>0</strong><span>manual deployment steps</span></li>
+      <li><strong>1</strong><span>push to deploy a new version</span></li>
+    </ul>
+
+    <div class="case__figure mini" data-flow="Source::Git push::model code|Build::GitHub Actions::CI/CD|Deploy::Hugging Face::Spaces|Serve::Web app::Gradio · Transformers"></div>
+
+    <h2>How it works</h2>
+<ol>
+  <li>The app loads a Hugging Face Transformers summarisation pipeline and wraps it in a Gradio interface.</li>
+  <li>On every push to <code>main</code>, a GitHub Actions workflow pushes the repository to the Hugging Face Space.</li>
+  <li>The Space rebuilds and serves the new version.</li>
+</ol>
+<p>The Hugging Face token is stored as a GitHub secret, never in the code, and a Makefile gives the same install and run commands locally and in CI.</p>
+
+    <h2>What I learned</h2>
+<p>The point of the project was the delivery path, not the model: once deployment is automatic, improving the model is just a commit. I'd add tests that run before the deploy step, and pin a specific model version so a change on the model hub can't change the app's output.</p>
+
+    <div class="case__cta">
+      <a class="btn" href="https://github.com/Mudathir-Salahudeen/mlops-hf-text-summarizer" target="_blank" rel="noopener">View the code on GitHub</a>
+      <a class="btn btn--ghost" href="../#projects">Back to all projects</a>
+    </div>
+
+    <p class="case__next">Next case study: <a href="news-scraper-api.html">News Scraper API →</a></p>
+  </article>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner"><span>© <span id="year">2026</span> Mudathir Muhammad Salahudeen</span><span class="footer__links"><a href="https://github.com/Mudathir-Salahudeen" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/mudathir-salahudeen-49499a1a1/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:mudasalahu01@gmail.com">Email</a></span></div>
+</footer>
+
+<script src="../assets/js/main.js?v=15" defer></script>
+</body>
+</html>

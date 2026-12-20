@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case study: RMNCAH-N Scorecard Web App | Mudathir Salahudeen</title>
+  <meta name="description" content="How I rebuilt Kaduna State&#x27;s RMNCAH-N performance scorecard from a Power BI report into a hosted web app with a public dashboard, admin uploads by period, role-based access and an audit log.">
+  <link rel="canonical" href="https://mudathir-salahudeen.github.io/mudathirsalahudeen.github.io/projects/rmncah-scorecard.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mudathir-salahudeen.github.io/mudathirsalahudeen.github.io/projects/rmncah-scorecard.html">
+  <meta property="og:title" content="Case study: RMNCAH-N Scorecard Web App">
+  <meta property="og:description" content="A Power BI scorecard rebuilt as a hosted web app: public dashboard, period-level uploads, roles and an audit log.">
+  <meta property="og:image" content="https://mudathir-salahudeen.github.io/mudathirsalahudeen.github.io/assets/img/social-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/styles.css?v=16">
+</head>
+<body class="case-page">
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a class="logo" href="../" aria-label="Mudathir Salahudeen, home">MS<span>.</span></a>
+    <nav aria-label="Main">
+      <ul class="nav__links nav__links--always">
+        <li><a href="../#projects">← All projects</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <article class="case wrap">
+    <p class="case__kicker">Case study · Kaduna State · 2026</p>
+    <h1>RMNCAH-N Scorecard Web App</h1>
+    <p class="case__lead">Kaduna State tracks reproductive, maternal, newborn, child and adolescent health and nutrition (RMNCAH-N) indicators on a scorecard for every LGA and ward. It lived in a Power BI report. I rebuilt it as a web app that anyone can view and that the state&#x27;s data team can update without a developer.</p>
+
+    <ul class="case__facts">
+      <li><strong>2</strong><span>levels (LGA and ward) × 2 periods (monthly and quarterly)</span></li>
+      <li><strong>3</strong><span>access levels: public viewer, admin and super admin</span></li>
+      <li><strong>1</strong><span>database file to back up or move</span></li>
+      <li><strong>0</strong><span>developer steps needed to publish a new month</span></li>
+    </ul>
+
+    <div class="case__figure mini" data-flow="Source::Data workbook::monthly · quarterly|Upload::Admin area::period by period|Store::SQLite::one file|Score::Scoring rules::targets · colours|Serve::Public dashboard::LGA · ward · Excel" data-orch="Node.js · Express · ExcelJS · Docker"></div>
+
+    <p class="case__note">The code is in a private repository. This page describes the design.</p>
+
+    <h2>The problem</h2>
+<p>The scorecard colours each indicator green, yellow or red against its target, for each LGA and ward. In Power BI that meant licences for viewers, a manual refresh every month, and a report the state's team could not easily share with the public. They wanted a simple link anyone could open, and a safe way to add or correct a month's data themselves.</p>
+
+    <h2>How it works</h2>
+<div class="case__table-wrap">
+  <table class="case__table">
+    <thead><tr><th>Who</th><th>What they can do</th></tr></thead>
+    <tbody>
+      <tr><td>Anyone</td><td>View the dashboard at LGA and ward level, monthly or quarterly, and download it as Excel</td></tr>
+      <tr><td>Admin</td><td>Upload the data workbook, replace or delete any period, delete reference sheets, read the activity log</td></tr>
+      <tr><td>Super admin</td><td>Everything an admin can do, plus create, disable, reset and delete admins</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>An admin uploads the same workbook the team already maintains. The server reads the monthly, quarterly and ward sheets plus the reference sheets (headers, sort order, organisation units and population) with ExcelJS and stores each period as its own dataset. The public side shows new data as soon as the upload finishes.</p>
+
+    <h2>Key decisions</h2>
+<h3>1. Store data by period, not by file</h3>
+<p>Each month or quarter is stored separately. Uploading a period that already exists is skipped unless the admin ticks "Replace", and a single period can be replaced from a new file. A correction to March never touches February, and an accidental re-upload never doubles the numbers.</p>
+
+<h3>2. Keep the scoring rules in one place</h3>
+<p>The indicator calculations and colour thresholds were in report measures. I moved them into one module shared by the server and the browser: monthly factor 0.083 and quarterly 0.25, the right population for LGA and ward tables, amber floors that depend on the target, and "lower is better" for stockouts. The Excel export and the screen always agree because they use the same code.</p>
+
+<h3>3. Make it cheap and simple to run</h3>
+<p>All data lives in one SQLite file through Node's built-in <code>node:sqlite</code>, so a backup is a file copy and the app runs on any small server or in Docker with a persistent volume.</p>
+
+<h3>4. Treat the admin area as a security boundary</h3>
+<p>Passwords are hashed with scrypt and compared in constant time. Sessions are random tokens, stored only as hashes. If no super admin password is set, a random one is generated and must be changed at first login. Every upload, deletion and account change goes into an audit log that admins can read.</p>
+
+    <h2>What I&#x27;d add next</h2>
+<ul>
+  <li>Automated tests for the scoring rules against the figures in the original Power BI report.</li>
+  <li>Scheduled off-site backups of the database file.</li>
+  <li>A pull from DHIS2 to replace the workbook upload, when the state's access allows it.</li>
+</ul>
+
+    <div class="case__cta">
+      <a class="btn btn--ghost" href="../#projects">Back to all projects</a>
+    </div>
+
+    <p class="case__next">Next case study: <a href="education-template-pipeline.html">Excel Template Automation Pipeline →</a></p>
+  </article>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner"><span>© <span id="year">2026</span> Mudathir Muhammad Salahudeen</span><span class="footer__links"><a href="https://github.com/Mudathir-Salahudeen" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/mudathir-salahudeen-49499a1a1/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:mudasalahu01@gmail.com">Email</a></span></div>
+</footer>
+
+<script src="../assets/js/main.js?v=15" defer></script>
+</body>
+</html>

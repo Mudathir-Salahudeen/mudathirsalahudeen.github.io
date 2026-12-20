@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case study: Supportive Supervision (ISS) Pipeline | Mudathir Salahudeen</title>
+  <meta name="description" content="How I built the data pipeline behind Kaduna State&#x27;s integrated supportive supervision of 1,600+ health facilities: an 800+ question ODK tool, Python transformation on Azure and outputs for HEFA and the ISS platform.">
+  <link rel="canonical" href="https://mudathir-salahudeen.github.io/mudathirsalahudeen.github.io/projects/iss-supervision-pipeline.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mudathir-salahudeen.github.io/mudathirsalahudeen.github.io/projects/iss-supervision-pipeline.html">
+  <meta property="og:title" content="Case study: Supportive Supervision (ISS) Pipeline">
+  <meta property="og:description" content="An 800+ question ODK tool across 1,600+ facilities, and the Python and Azure pipeline behind it.">
+  <meta property="og:image" content="https://mudathir-salahudeen.github.io/mudathirsalahudeen.github.io/assets/img/social-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/styles.css?v=16">
+</head>
+<body class="case-page">
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a class="logo" href="../" aria-label="Mudathir Salahudeen, home">MS<span>.</span></a>
+    <nav aria-label="Main">
+      <ul class="nav__links nav__links--always">
+        <li><a href="../#projects">← All projects</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <article class="case wrap">
+    <p class="case__kicker">Case study · Kaduna State · 2023 – 2024</p>
+    <h1>Supportive Supervision (ISS) Pipeline</h1>
+    <p class="case__lead">Kaduna State supervises its primary and secondary health facilities with a long checklist covering equipment, infrastructure, logistics, services, staff availability and staff training. I built the 800+ question ODK tool and the pipeline that turns each round of submissions into tables for Power BI, the state&#x27;s HEFA facility registry and the ISS platform.</p>
+
+    <ul class="case__facts">
+      <li><strong>1,600+</strong><span>health facilities covered</span></li>
+      <li><strong>800+</strong><span>questions in the ODK tool</span></li>
+      <li><strong>12</strong><span>output tables: 6 areas × primary and secondary facilities</span></li>
+    </ul>
+
+    <div class="case__figure mini" data-flow="Source::ODK form::1,600+ facilities|Ingest::Python::ODK Central API|Transform::Azure::Blob · Data Factory|Serve::Power BI · HEFA::ISS platform"></div>
+
+    <h2>The problem</h2>
+<p>One supervision visit produces a single very wide record. Primary health centres (PHC) and secondary health facilities (SHF) use different versions of the checklist, with different column names for the same question. Analysts needed one clean table per area, with a history across rounds, and the state's systems needed the results in their own formats.</p>
+
+    <h2>How it works</h2>
+<ol>
+  <li>The pipeline picks the most recently uploaded export from the input folder in Azure Blob Storage, so the team only has to drop the new file in.</li>
+  <li>It splits each record into six areas (equipment, infrastructure, logistics, services, staff availability and staff training) for PHC and SHF facilities, giving twelve tables.</li>
+  <li>It renames each version's columns to one standard set, so rounds and facility types can be combined.</li>
+  <li>It recodes answers consistently (1 to Yes, 0 to No, missing to N/A) without touching the facility IDs, and takes the year and source from the file name.</li>
+  <li>It appends each round to the existing output table in Blob Storage, removes duplicates, and creates the table if it doesn't exist yet.</li>
+</ol>
+
+    <h2>What I&#x27;d do differently today</h2>
+<p>This was my first production pipeline, and I would build it differently now:</p>
+<ul>
+  <li>Keep credentials in Azure Key Vault or environment settings, never in code or notebooks.</li>
+  <li>Move the column mappings into a config file so a new checklist version is a config change.</li>
+  <li>Load into a database table keyed by facility and round, rather than appending to files, so reruns are idempotent by design.</li>
+  <li>Add tests that compare each round's row counts against the raw export.</li>
+</ul>
+
+    <div class="case__cta">
+      <a class="btn" href="https://www.iss.kdbs.ng/home" target="_blank" rel="noopener">Visit the ISS platform</a>
+      <a class="btn btn--ghost" href="../#projects">Back to all projects</a>
+    </div>
+
+    <p class="case__next">Next case study: <a href="azure-data-integration-api.html">Data Integration &amp; API Platform →</a></p>
+  </article>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner"><span>© <span id="year">2026</span> Mudathir Muhammad Salahudeen</span><span class="footer__links"><a href="https://github.com/Mudathir-Salahudeen" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/mudathir-salahudeen-49499a1a1/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:mudasalahu01@gmail.com">Email</a></span></div>
+</footer>
+
+<script src="../assets/js/main.js?v=15" defer></script>
+</body>
+</html>

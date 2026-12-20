@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://mudathir-salahudeen.github.io/mudathirsalahudeen.github.io/</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://mudathir-salahudeen.github.io/mudathirsalahudeen.github.io/projects/delivery-data-pipeline.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://mudathir-salahudeen.github.io/mudathirsalahudeen.github.io/</loc></url>
+  <url><loc>https://mudathir-salahudeen.github.io/mudathirsalahudeen.github.io/projects/delivery-data-pipeline.html</loc></url>
+  <url><loc>https://mudathir-salahudeen.github.io/mudathirsalahudeen.github.io/projects/longitudinal-study-platform.html</loc></url>
+  <url><loc>https://mudathir-salahudeen.github.io/mudathirsalahudeen.github.io/projects/rmncah-scorecard.html</loc></url>
+  <url><loc>https://mudathir-salahudeen.github.io/mudathirsalahudeen.github.io/projects/education-template-pipeline.html</loc></url>
+  <url><loc>https://mudathir-salahudeen.github.io/mudathirsalahudeen.github.io/projects/health-supply-chain-dashboard.html</loc></url>
+  <url><loc>https://mudathir-salahudeen.github.io/mudathirsalahudeen.github.io/projects/iss-supervision-pipeline.html</loc></url>
+  <url><loc>https://mudathir-salahudeen.github.io/mudathirsalahudeen.github.io/projects/azure-data-integration-api.html</loc></url>
+  <url><loc>https://mudathir-salahudeen.github.io/mudathirsalahudeen.github.io/projects/auraocr.html</loc></url>
+  <url><loc>https://mudathir-salahudeen.github.io/mudathirsalahudeen.github.io/projects/text-summarisation-mlops.html</loc></url>
+  <url><loc>https://mudathir-salahudeen.github.io/mudathirsalahudeen.github.io/projects/news-scraper-api.html</loc></url>
 </urlset>

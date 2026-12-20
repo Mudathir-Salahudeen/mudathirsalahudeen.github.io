@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case study: Longitudinal Study Data Platform | Mudathir Salahudeen</title>
+  <meta name="description" content="How I run and extend the data platform behind a health facility study: ODK Central to PostgreSQL every two weeks, tidy reporting tables, a paged analysis-table API and a role-based study management app.">
+  <link rel="canonical" href="https://mudathir-salahudeen.github.io/mudathirsalahudeen.github.io/projects/longitudinal-study-platform.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mudathir-salahudeen.github.io/mudathirsalahudeen.github.io/projects/longitudinal-study-platform.html">
+  <meta property="og:title" content="Case study: Longitudinal Study Data Platform">
+  <meta property="og:description" content="ODK Central to PostgreSQL every two weeks, tidy reporting tables, an analysis API and a study management app.">
+  <meta property="og:image" content="https://mudathir-salahudeen.github.io/mudathirsalahudeen.github.io/assets/img/social-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/styles.css?v=16">
+</head>
+<body class="case-page">
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a class="logo" href="../" aria-label="Mudathir Salahudeen, home">MS<span>.</span></a>
+    <nav aria-label="Main">
+      <ul class="nav__links nav__links--always">
+        <li><a href="../#projects">← All projects</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <article class="case wrap">
+    <p class="case__kicker">Case study · Production · Natview Foundation · 2024 – present</p>
+    <h1>Longitudinal Study Data Platform</h1>
+    <p class="case__lead">A longitudinal health study collects data from 130 facilities across six LGAs in Kaduna State every two weeks. I run the pipeline that turns those submissions into clean tables, and I designed the next layer: reporting tables, a web analysis table backed by a database, and a management app for planning the field rounds.</p>
+
+    <ul class="case__facts">
+      <li><strong>130</strong><span>facilities visited every two weeks, across 6 LGAs</span></li>
+      <li><strong>1.39M</strong><span>answers loaded into the analysis database across 32 report pages</span></li>
+      <li><strong>9</strong><span>tidy reporting tables built from one wide staging workbook</span></li>
+      <li><strong>37</strong><span>permissions, enforced by role and by geographic scope</span></li>
+    </ul>
+
+    <div class="case__figure mini" data-flow="Source::ODK Central::130 facilities|Ingest::pyODK + Python::clean · validate|Store::SQL databases::Postgres · Azure SQL|Serve::API + web apps::analysis · operations" data-orch="Every 2 weeks · 6 LGAs · built to add states"></div>
+
+    <p class="case__note">This is work for my employer, so the code is private and this page describes the design only. It contains no study data.</p>
+
+    <h2>The problem</h2>
+<p>Every round, field teams visit each facility and submit long ODK forms on staffing, essential medicines, vaccines, cold-chain equipment and services. The study needed three things from that data:</p>
+<ul>
+  <li><strong>Clean, consistent tables after every round</strong>, so analysts and dashboards never work from raw submissions.</li>
+  <li><strong>Round-by-round analysis tables</strong> that programme staff can open in a browser, instead of very large spreadsheets passed around by email.</li>
+  <li><strong>A way to run the study itself</strong>: which facilities are enrolled, which Data Champions visit them, which devices they carry, and what the review team found.</li>
+</ul>
+<p>The study is also set to grow beyond its first six LGAs, so every part had to add states and facilities without code changes.</p>
+
+    <h2>Architecture</h2>
+<div class="case__table-wrap">
+  <table class="case__table">
+    <thead><tr><th>Layer</th><th>What it does</th><th>Built with</th></tr></thead>
+    <tbody>
+      <tr><td>Ingest</td><td>Pulls each round's submissions from ODK Central, cleans and validates them, and loads PostgreSQL and the staging sheets used by dashboards and analysis</td><td>pyODK, pandas, PostgreSQL on Azure</td></tr>
+      <tr><td>Reporting</td><td>Reshapes the wide staging workbook (one row per visit, one 0/1 column per answer) into tidy tables keyed by facility and round</td><td>Python ETL, 9 <code>reporting.rpt_*</code> tables</td></tr>
+      <tr><td>Analysis API</td><td>Serves 32 analysis pages from the database, one LGA per request</td><td>Vercel functions, Azure SQL, read-only login</td></tr>
+      <tr><td>Operations app</td><td>Plans rounds, maps teams, tracks devices and runs the review workflow</td><td>Next.js, TypeScript, Kysely, PostgreSQL / Azure SQL</td></tr>
+    </tbody>
+  </table>
+</div>
+
+    <h2>Key decisions</h2>
+<h3>1. Turn one-hot columns into tidy tables</h3>
+<p>The staging sheets store each answer option as its own 0/1 column, which is easy to fill in but hard to analyse. The reporting ETL turns them into nine tables (visits, services, staffing, cold chain, essential medicines, vaccines, HMIS and facility data), keyed by <code>facility_code</code> and <code>round_no</code>. It handles the data's real-world codes, such as "N/O" for stock that was reported but not seen by the team. Re-running it replaces the reporting tables completely, so a corrected round never leaves old rows behind.</p>
+
+<h3>2. Page the API by LGA to stay under hosting limits</h3>
+<p>The analysis table started as files embedded in a web page. Moving it to a database meant serving it through Vercel, which caps a single response at 4.5 MB. The largest page was already 3.2 MB for all LGAs, so the browser asks for one LGA at a time and joins the replies. Every response stays small as the study adds LGAs. Facilities keep a fixed index that is never reused, so results line up across rounds.</p>
+
+<h3>3. One schema for two databases</h3>
+<p>The study data lives on Azure SQL, but PostgreSQL is quicker to test against. In the management app I used Kysely, so one set of TypeScript migrations produces equivalent schemas for SQL Server and PostgreSQL. All queries are parameterised and nothing builds SQL from user input. The schema avoids features that differ between the two (no enums, no JSON columns, no cascading deletes), and history is deactivated, not deleted.</p>
+
+<h3>4. Enforce access by role <em>and</em> by place</h3>
+<p>A programme officer for one state must not see another state's Data Champions or their bank details. Every page, server action and API route checks one of 37 permissions, and every query that returns geographic records is filtered by the user's scope in SQL. A missed check in the interface still can't return data outside the user's area.</p>
+
+    <h2>How I verified it</h2>
+<ul>
+  <li>The loader's dry run reports row counts before anything is written: 131 facilities, 32 pages and 1,396,359 answers.</li>
+  <li>All 32 pages served from the database came back identical to the original files.</li>
+  <li>The management app has 10 acceptance tests written from the requirements. They cover only active enrolled facilities going into a round, two Data Champions per visit with distinct roles, rotation warnings that need a recorded reason to override, devices that can't be issued to two people at once, and restricted users who can't reach data outside their scope. HTTP tests and a browser smoke test run alongside them.</li>
+  <li>The app, migrations and tests were run against PostgreSQL 16. The SQL Server version of the schema was generated and reviewed; running it on Azure SQL is the next step before go-live.</li>
+</ul>
+
+    <h2>Where it stands</h2>
+<p>The pipeline runs in production every round. The analysis table and the management app are working prototypes that my organisation is reviewing as the study's move from spreadsheets to a web platform. Until sign-in is added to the API, they run on test data only.</p>
+
+    <div class="case__cta">
+      <a class="btn btn--ghost" href="../#projects">Back to all projects</a>
+    </div>
+
+    <p class="case__next">Next case study: <a href="rmncah-scorecard.html">RMNCAH-N Scorecard Web App →</a></p>
+  </article>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner"><span>© <span id="year">2026</span> Mudathir Muhammad Salahudeen</span><span class="footer__links"><a href="https://github.com/Mudathir-Salahudeen" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/mudathir-salahudeen-49499a1a1/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:mudasalahu01@gmail.com">Email</a></span></div>
+</footer>
+
+<script src="../assets/js/main.js?v=15" defer></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case study: Health Supply Chain Dashboard | Mudathir Salahudeen</title>
+  <meta name="description" content="How I modelled data from several Kaduna State health supply chain systems into one Power BI reporting layer that tracks order fill rate, lead time, stock and tracer-medicine availability.">
+  <link rel="canonical" href="https://mudathir-salahudeen.github.io/mudathirsalahudeen.github.io/projects/health-supply-chain-dashboard.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mudathir-salahudeen.github.io/mudathirsalahudeen.github.io/projects/health-supply-chain-dashboard.html">
+  <meta property="og:title" content="Case study: Health Supply Chain Dashboard">
+  <meta property="og:description" content="Several state systems, one Power BI model: order fill rate, lead time, stock and tracer medicines.">
+  <meta property="og:image" content="https://mudathir-salahudeen.github.io/mudathirsalahudeen.github.io/assets/img/social-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/styles.css?v=16">
+</head>
+<body class="case-page">
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a class="logo" href="../" aria-label="Mudathir Salahudeen, home">MS<span>.</span></a>
+    <nav aria-label="Main">
+      <ul class="nav__links nav__links--always">
+        <li><a href="../#projects">← All projects</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <article class="case wrap">
+    <p class="case__kicker">Case study · Kaduna State · ongoing</p>
+    <h1>Health Supply Chain Dashboard</h1>
+    <p class="case__lead">Kaduna State&#x27;s health supply chain data sits in several systems, each with its own product names and facility lists. I built the Power BI model that brings them into one reporting layer, so the state can follow medicines from order to facility shelf.</p>
+
+    <ul class="case__facts">
+      <li><strong>50+</strong><span>tables in one model</span></li>
+      <li><strong>100+</strong><span>DAX measures</span></li>
+      <li><strong>1</strong><span>product and facility list reconciled across sources</span></li>
+    </ul>
+
+    <div class="case__figure mini" data-flow="Source::State systems::NHLMIS · KSPHCB|Model::Power BI model::50+ tables|Metrics::DAX measures::100+ KPIs|Serve::State dashboard::fill rate · lead time"></div>
+
+    <p class="case__note">This is work for a state client, so this page describes the model, not the data.</p>
+
+    <h2>The problem</h2>
+<p>Questions like "how much of what facilities ordered did they receive, and how long did it take?" need data from more than one system. The same medicine can have different names and codes in each, and facility lists don't match. Without one model, every report is a manual merge.</p>
+
+    <h2>Key decisions</h2>
+<h3>1. Reconcile products and facilities once</h3>
+<p>I built shared product and facility dimensions that map each source's names and codes to one list. Every fact table joins to the same dimensions, so a chart filtered by LGA or product means the same thing on every page.</p>
+
+<h3>2. Define each KPI once in DAX</h3>
+<p>Order fill rate, lead time, stock levels and tracer-medicine availability are each defined once as a measure and reused across pages, so the numbers can't drift between reports.</p>
+
+    <h2>What it shows</h2>
+<ul>
+  <li><strong>Order fill rate:</strong> how much of each order was delivered.</li>
+  <li><strong>Lead time:</strong> the days from order to delivery.</li>
+  <li><strong>Stock and stockouts</strong> by facility, LGA and product.</li>
+  <li><strong>Tracer medicines:</strong> whether the essential items a facility must always have are available.</li>
+</ul>
+
+    <div class="case__cta">
+      <a class="btn btn--ghost" href="../#projects">Back to all projects</a>
+    </div>
+
+    <p class="case__next">Next case study: <a href="iss-supervision-pipeline.html">Supportive Supervision (ISS) Pipeline →</a></p>
+  </article>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner"><span>© <span id="year">2026</span> Mudathir Muhammad Salahudeen</span><span class="footer__links"><a href="https://github.com/Mudathir-Salahudeen" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/mudathir-salahudeen-49499a1a1/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:mudasalahu01@gmail.com">Email</a></span></div>
+</footer>
+
+<script src="../assets/js/main.js?v=15" defer></script>
+</body>
+</html>

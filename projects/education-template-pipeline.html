@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case study: Excel Template Automation Pipeline | Mudathir Salahudeen</title>
+  <meta name="description" content="How I automated the full life cycle of multi-year Excel data-entry templates for education statistics in Python: build, add a year, translate, validate, calculate indicators and consolidate.">
+  <link rel="canonical" href="https://mudathir-salahudeen.github.io/mudathirsalahudeen.github.io/projects/education-template-pipeline.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mudathir-salahudeen.github.io/mudathirsalahudeen.github.io/projects/education-template-pipeline.html">
+  <meta property="og:title" content="Case study: Excel Template Automation Pipeline">
+  <meta property="og:description" content="Build, update, translate, validate and consolidate multi-year Excel templates in Python, with 14 tests.">
+  <meta property="og:image" content="https://mudathir-salahudeen.github.io/mudathirsalahudeen.github.io/assets/img/social-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/styles.css?v=16">
+</head>
+<body class="case-page">
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a class="logo" href="../" aria-label="Mudathir Salahudeen, home">MS<span>.</span></a>
+    <nav aria-label="Main">
+      <ul class="nav__links nav__links--always">
+        <li><a href="../#projects">← All projects</a></li>
+        <li><a class="btn btn--small" href="https://github.com/Mudathir-Salahudeen/education-template-pipeline" target="_blank" rel="noopener">View code</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <article class="case wrap">
+    <p class="case__kicker">Case study · Open source · November 2026</p>
+    <h1>Excel Template Automation Pipeline</h1>
+    <p class="case__lead">National statistics offices report education data on multi-year Excel templates. Every year someone has to add a new year to every country&#x27;s workbook, check each submission by hand and copy everything into one database. I built a Python pipeline that does all of it, and a small web app so non-programmers can use it.</p>
+
+    <ul class="case__facts">
+      <li><strong>12</strong><span>configurable validation rules, including age-cohort checks</span></li>
+      <li><strong>5,488</strong><span>cells checked across 8 synthetic submissions in one run</span></li>
+      <li><strong>4</strong><span>languages the templates translate into</span></li>
+      <li><strong>14</strong><span>automated tests</span></li>
+    </ul>
+
+    <div class="case__figure mini" data-flow="Source::Excel templates::many countries|Validate::Python rules::12 checks|Model::Indicators::GER · NER · GPI|Store::SQLite · Stata::consolidated|Serve::QC reports::per submission" data-orch="pytest · 14 automated tests · Streamlit app"></div>
+
+    <p class="case__note">All data is synthetic: the countries are fictional and the numbers are generated.</p>
+
+    <h2>The problem</h2>
+<p>A template has sheets for population, enrolment and teachers, with one column per year and Total and indicator formulas. The work around it is repetitive and error-prone:</p>
+<ul>
+  <li>Adding next year's column to every country's workbook without breaking its formulas.</li>
+  <li>Finding text typed into number cells, Totals typed over their formulas, and pupils reported at the wrong age.</li>
+  <li>Producing the same templates in French, Spanish, Portuguese and Russian.</li>
+  <li>Combining every country into one dataset with a record of what was checked.</li>
+</ul>
+
+    <h2>What it does</h2>
+<div class="case__table-wrap">
+  <table class="case__table">
+    <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>generate</code></td><td>Builds a blank template with data validation, Total formulas and a live Indicators sheet, plus synthetic submissions</td></tr>
+      <tr><td><code>add-year</code></td><td>Adds the next year to each country's own workbook, shifting the previous year's formulas, and pre-fills known values without overwriting country data</td></tr>
+      <tr><td><code>translate</code></td><td>Translates every label while keeping sheet names as stable machine keys</td></tr>
+      <tr><td><code>process</code></td><td>Validates, calculates indicators, writes the QC log, a review report per country, SQLite, CSV and Stata files</td></tr>
+    </tbody>
+  </table>
+</div>
+
+    <h2>Key decisions</h2>
+<h3>1. Rules live in a YAML file, not in code</h3>
+<p>All twelve checks and their severities are in <code>rules.yaml</code>, so the methodology can change without a code change. Errors are things that must be fixed (negative counts, a Total that no longer equals its parts, a net enrolment rate above 100%). Warnings are things to ask the country about (a level total changing by more than 25% in a year).</p>
+
+<h3>2. Use cohorts to catch age misreporting</h3>
+<p>Pupils aged <em>a</em> this year should roughly match pupils aged <em>a−1</em> last year. A large break between the two reveals age misreporting that no single-year check can find.</p>
+
+<h3>3. Never treat a blank as zero</h3>
+<p>Countries mark cells as missing, not applicable or included elsewhere. Indicators are not calculated when an input is missing, so a gap never becomes a misleading low rate.</p>
+
+<h3>4. Check the Excel formulas against Python</h3>
+<p>Countries see their indicators in Excel as they type, and the pipeline calculates them again in Python. I recalculated the workbooks in LibreOffice and confirmed both give identical results.</p>
+
+    <h2>Results</h2>
+<p>On the eight synthetic submissions, six of which contain deliberate, realistic errors, one run reads all 5,488 cells and sorts each country into Accepted, Accepted with queries or Needs revision. Every issue is listed with its sheet, cell, year and an explanation to send back to the country.</p>
+<figure class="case__shot"><img loading="lazy" src="https://raw.githubusercontent.com/Mudathir-Salahudeen/education-template-pipeline/main/docs/sample_report.png" alt="Example country review report with a QC checklist, issues and enrolment charts"><figcaption>A country review report produced by the pipeline.</figcaption></figure>
+
+    <div class="case__cta">
+      <a class="btn" href="https://github.com/Mudathir-Salahudeen/education-template-pipeline" target="_blank" rel="noopener">View the code on GitHub</a>
+      <a class="btn btn--ghost" href="../#projects">Back to all projects</a>
+    </div>
+
+    <p class="case__next">Next case study: <a href="health-supply-chain-dashboard.html">Health Supply Chain Dashboard →</a></p>
+  </article>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner"><span>© <span id="year">2026</span> Mudathir Muhammad Salahudeen</span><span class="footer__links"><a href="https://github.com/Mudathir-Salahudeen" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/mudathir-salahudeen-49499a1a1/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:mudasalahu01@gmail.com">Email</a></span></div>
+</footer>
+
+<script src="../assets/js/main.js?v=15" defer></script>
+</body>
+</html>

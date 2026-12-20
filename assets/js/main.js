@@ -16,7 +16,7 @@
   if (flow) {
     var pipes = flow.querySelectorAll(".pipes path");
     var packetLayer = flow.querySelector("#packets");
-    var colours = ["#2dd4bf", "#f5b14c", "#8b9cff"];
+    var colours = ["#3e6ef3", "#ffb020", "#0d162f"];
 
     // A thin moving dashed line on top of each pipe
     pipes.forEach(function (p) {
@@ -62,7 +62,7 @@
     });
     if (!reduceMotion) {
       for (var k = 0; k < 2; k++) {
-        var c = el("circle", { r: 5, fill: k ? "#f5b14c" : "#2dd4bf", "class": "packet" }, svg);
+        var c = el("circle", { r: 5, fill: k ? "#ffb020" : "#3e6ef3", "class": "packet" }, svg);
         el("animateMotion", { dur: "3.2s", begin: (k * 1.6) + "s", repeatCount: "indefinite", path: d }, c);
       }
     }

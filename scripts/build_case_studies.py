@@ -22,8 +22,12 @@ e = html.escape
 
 def page(s):
     code_link = next((u for t, u in s["links"] if "github.com" in u), None)
-    nav_btn = (f'\n        <li><a class="btn btn--small" href="{e(code_link)}" target="_blank" rel="noopener">View code</a></li>'
-               if code_link else "")
+    if code_link:
+        nav_btn = f'\n        <li><a class="btn btn--small" href="{e(code_link)}" target="_blank" rel="noopener">View code</a></li>'
+    elif s["links"]:
+        nav_btn = f'\n        <li><a class="btn btn--small" href="{e(s["links"][0][1])}" target="_blank" rel="noopener">View live</a></li>'
+    else:
+        nav_btn = ""
     facts = "\n".join(f"      <li><strong>{e(n)}</strong><span>{e(t)}</span></li>" for n, t in s["facts"])
     orch = f' data-orch="{e(s["orch"])}"' if s["orch"] else ""
     note = f'\n    <p class="case__note">{e(s["note"])}</p>\n' if s["note"] else ""

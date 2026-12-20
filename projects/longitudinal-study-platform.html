@@ -27,6 +27,7 @@
     <nav aria-label="Main">
       <ul class="nav__links nav__links--always">
         <li><a href="../#projects">← All projects</a></li>
+        <li><a class="btn btn--small" href="https://longitudinal.kdbs.ng/" target="_blank" rel="noopener">View live</a></li>
       </ul>
     </nav>
   </div>
@@ -47,7 +48,7 @@
 
     <div class="case__figure mini" data-flow="Source::ODK Central::130 facilities|Ingest::pyODK + Python::clean · validate|Store::SQL databases::Postgres · Azure SQL|Serve::API + web apps::analysis · operations" data-orch="Every 2 weeks · 6 LGAs · built to add states"></div>
 
-    <p class="case__note">This is work for my employer, so the code is private and this page describes the design only. It contains no study data.</p>
+    <p class="case__note">This is work for my employer, so the code is private and this page describes the design only. The study&#x27;s public dashboard is linked below.</p>
 
     <h2>The problem</h2>
 <p>Every round, field teams visit each facility and submit long ODK forms on staffing, essential medicines, vaccines, cold-chain equipment and services. The study needed three things from that data:</p>
@@ -96,6 +97,7 @@
 <p>The pipeline runs in production every round. The analysis table and the management app are working prototypes that my organisation is reviewing as the study's move from spreadsheets to a web platform. Until sign-in is added to the API, they run on test data only.</p>
 
     <div class="case__cta">
+      <a class="btn" href="https://longitudinal.kdbs.ng/" target="_blank" rel="noopener">Open the live LS dashboard</a>
       <a class="btn btn--ghost" href="../#projects">Back to all projects</a>
     </div>
 

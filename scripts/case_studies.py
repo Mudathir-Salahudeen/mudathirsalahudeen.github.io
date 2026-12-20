@@ -22,7 +22,7 @@ STUDIES = [
         ],
         "flow": "Source::ODK Central::130 facilities|Ingest::pyODK + Python::clean · validate|Store::SQL databases::Postgres · Azure SQL|Serve::API + web apps::analysis · operations",
         "orch": "Every 2 weeks · 6 LGAs · built to add states",
-        "note": "This is work for my employer, so the code is private and this page describes the design only. It contains no study data.",
+        "note": "This is work for my employer, so the code is private and this page describes the design only. The study's public dashboard is linked below.",
         "sections": [
             ("The problem", """
 <p>Every round, field teams visit each facility and submit long ODK forms on staffing, essential medicines, vaccines, cold-chain equipment and services. The study needed three things from that data:</p>
@@ -71,7 +71,7 @@ STUDIES = [
 <p>The pipeline runs in production every round. The analysis table and the management app are working prototypes that my organisation is reviewing as the study's move from spreadsheets to a web platform. Until sign-in is added to the API, they run on test data only.</p>
 """),
         ],
-        "links": [],
+        "links": [("Open the live LS dashboard", "https://longitudinal.kdbs.ng/")],
     },
     # ------------------------------------------------------------------ RMNCAH
     {
@@ -128,7 +128,7 @@ STUDIES = [
 </ul>
 """),
         ],
-        "links": [],
+        "links": [("Open the live scorecard", "https://rmnch-scorecard-kad.vercel.app/")],
     },
     # ------------------------------------------------------------------ Education
     {
@@ -226,7 +226,7 @@ STUDIES = [
 </ul>
 """),
         ],
-        "links": [],
+        "links": [("Open the live dashboard", "https://scm.kdbs.ng/")],
     },
     # ------------------------------------------------------------------ ISS
     {
